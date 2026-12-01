@@ -7,7 +7,11 @@ Each release has a section. The newest release is first.
 ### Added
 
 - The first claim record of route R1, `claims/arXiv-2611-31396.yaml`, for the preprint of Fintzen and Kaletha on supercuspidal types and the Fourier-Weil representation. Its parts P1 and P2 are the finite Heisenberg and Weil representations, step 2 of Target T. Part P3 is proposed. No letter is sent.
-- The S5 statement `Langlands.LocalLanglandsGL2Odd`: its row in spec 06.2.2, the blueprint node LG7F2T4JT0, its fidelity record with the checks F1 to F5, and its round trip translation in records/roundtrip/.
+- The S5 statement `Langlands.LocalLanglandsGL2Odd`: its row in spec 06.2.2, the blueprint node LG7F2T4JT0, its fidelity record with the checks F1 to F5, and its round trip translation in records/roundtrip/. F2 and F4 come from tamnd/langlands-lean#297, F3 from tamnd/langlands-lean#299, and F5 from the round trip.
+
+### Changed
+
+- records/lean.json is the record of the Lean build at commit 0e44cd4 (9143 declarations, 0 with sorry). It has the trace formulas T7-01 and T7-02 and the fidelity checks of LocalLanglandsGL2Odd.
 
 ### Fixed
 

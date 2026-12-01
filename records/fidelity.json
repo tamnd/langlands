@@ -1,5 +1,18 @@
 {
-  "Langlands.LocalReciprocityGL1": {
+  "Langlands.FunctorialityGL": {
+    "class": "open",
+    "checks": {
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "F4": true,
+      "F5": true,
+      "F6": false,
+      "F7": false
+    },
+    "pass": false
+  },
+  "Langlands.GlobalReciprocity": {
     "class": "theorem",
     "checks": {
       "F1": true,
@@ -10,7 +23,29 @@
     },
     "pass": false
   },
-  "Langlands.GlobalReciprocity": {
+  "Langlands.LocalLanglandsGL2Odd": {
+    "class": "theorem",
+    "checks": {
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "F4": true,
+      "F5": true
+    },
+    "pass": true
+  },
+  "Langlands.LocalLanglandsGLFull": {
+    "class": "theorem",
+    "checks": {
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "F4": true,
+      "F5": true
+    },
+    "pass": true
+  },
+  "Langlands.LocalReciprocityGL1": {
     "class": "theorem",
     "checks": {
       "F1": true,
@@ -32,42 +67,7 @@
     },
     "pass": false
   },
-  "Langlands.SatoTate": {
-    "class": "theorem",
-    "checks": {
-      "F1": true,
-      "F2": true,
-      "F3": true,
-      "F4": false,
-      "F5": false
-    },
-    "pass": false
-  },
-  "Langlands.LocalLanglandsGLFull": {
-    "class": "theorem",
-    "checks": {
-      "F1": true,
-      "F2": true,
-      "F3": true,
-      "F4": true,
-      "F5": true
-    },
-    "pass": true
-  },
   "Langlands.RamanujanGL": {
-    "class": "open",
-    "checks": {
-      "F1": true,
-      "F2": true,
-      "F3": true,
-      "F4": true,
-      "F5": true,
-      "F6": false,
-      "F7": false
-    },
-    "pass": false
-  },
-  "Langlands.FunctorialityGL": {
     "class": "open",
     "checks": {
       "F1": true,
@@ -90,6 +90,17 @@
       "F5": true,
       "F6": false,
       "F7": false
+    },
+    "pass": false
+  },
+  "Langlands.SatoTate": {
+    "class": "theorem",
+    "checks": {
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "F4": false,
+      "F5": false
     },
     "pass": false
   }
