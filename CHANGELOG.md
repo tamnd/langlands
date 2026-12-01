@@ -11,7 +11,7 @@ Each release has a section. The newest release is first.
 
 ### Changed
 
-- records/lean.json is the record of the Lean build at commit 0e44cd4 (9143 declarations, 0 with sorry). It has the trace formulas T7-01 and T7-02 and the fidelity checks of LocalLanglandsGL2Odd.
+- records/lean.json is the record of the Lean build at commit 0e44cd4 (9143 declarations, 0 with sorry). It has the Lean proofs behind the fidelity checks of LocalLanglandsGL2Odd.
 
 ### Fixed
 
