@@ -7,6 +7,7 @@ Each release has a section. The newest release is first.
 ### Added
 
 - The first claim record of route R1, `claims/arXiv-2611-31396.yaml`, for the preprint of Fintzen and Kaletha on supercuspidal types and the Fourier-Weil representation. Its parts P1 and P2 are the finite Heisenberg and Weil representations, step 2 of Target T. Part P3 is proposed. No letter is sent.
+- The S5 statement `Langlands.LocalLanglandsGL2Odd`: its row in spec 06.2.2, the blueprint node LG7F2T4JT0, its fidelity record with the checks F1 to F5, and its round trip translation in records/roundtrip/.
 
 ### Fixed
 

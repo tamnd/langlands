@@ -130,6 +130,7 @@ The L-factors and ε-factors of pairs on the automorphic side are those of Jacqu
 | `HeckeFunctionalEquation` | the completed Hecke L-function of a Hecke character has meromorphic continuation and $\Lambda(s, \chi) = \varepsilon(s, \chi)\Lambda(1 - s, \bar\chi)$ (Tate's thesis) | theorem | partial (Mathlib `HeckeCharacter`) | S1 |
 | `LocalLanglandsGL n` | 6.2.1 | theorem (Harris-Taylor, Henniart, Scholze) | partial | S0 shape, S3 full |
 | `LocalLanglandsGL2` | the case $n = 2$, with the explicit form of Bushnell-Henniart | theorem (Kutzko) | partial | S3 |
+| `LocalLanglandsGL2Odd` | the case $n = 2$ of `LocalLanglandsGL` for $p$ odd: $\mathrm{rec}_1$, $\mathrm{rec}_2$ with conditions 1 to 4 and the standard L-factors, existence only | theorem (Kutzko, Bushnell-Henniart ch. 8) | ready | S5 |
 | `LocalLanglandsSL2` | L-packets of $SL_2$ from restriction of $GL_2$ (Labesse-Langlands, Gelbart-Knapp) | theorem | partial | S5 |
 | `LocalLanglandsGSp4` | Gan-Takeda | theorem | partial | S6 |
 | `LocalLanglandsG2` | Gan-Savin, with the TauCeti roadmap PR #2458 as a bridge | theorem | missing ($G_2$ as a group scheme) | S6 |
