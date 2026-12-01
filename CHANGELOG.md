@@ -4,6 +4,10 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+### Added
+
+- The first claim record of route R1, `claims/arXiv-2611-31396.yaml`, for the preprint of Fintzen and Kaletha on supercuspidal types and the Fourier-Weil representation. Its parts P1 and P2 are the finite Heisenberg and Weil representations, step 2 of Target T. Part P3 is proposed. No letter is sent.
+
 ### Fixed
 
 - The fidelity records of `Langlands.RamanujanGL`, `Langlands.FunctorialityGL` and `Langlands.ReciprocityGL` had the class conjecture, which is not a class of spec 06. They now have the class open. An open statement needs the checks F6 and F7 too, so they do not pass yet. `lgl check` failed on the old class, and so the site was not deployed.
