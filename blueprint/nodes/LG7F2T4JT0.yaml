@@ -1,0 +1,10 @@
+tag: "LG7F2T4JT0"
+slug: "local-langlands-gl2-odd"
+kind: "theorem"
+title: "The local Langlands correspondence for GL(2) in odd residual characteristic"
+statement: "Let $K$ be a nonarchimedean local field whose residue field has odd characteristic, and let $\\mathrm{art}_K$ be a local Artin map. There are bijections $\\mathrm{rec}_m$ from the irreducible smooth representations of $GL_m(K)$ to the Frobenius semisimple Weil-Deligne representations of $W_K$ of dimension $m$, for $m \\le 2$, such that $\\mathrm{rec}_1(\\chi) = \\chi \\circ \\mathrm{art}_K^{-1}$ and each $\\mathrm{rec}_m$ takes the central character to the determinant, commutes with the twists by characters, takes the contragredient to the dual and preserves the standard L-factors."
+sources: [{"paper": "Kut80", "loc": "the main theorem"}, {"paper": "BH06", "loc": "Chapter 8"}]
+uses: ["LGAV7YV6K6"]
+lean: {"statement": "Langlands.LocalLanglandsGL2Odd", "proof": "Langlands.localLanglandsGL2_odd"}
+tier: "T5"
+notes: "This is the top statement of milestone S5. The proof follows Bushnell and Henniart: the tame pairs parametrize the supercuspidal representations (§19 and 20.2), the induced representations $\\sigma(L, \\xi)$ parametrize the irreducible Weil-Deligne representations (34.1), and the rectifier matches the two. It is the case $n = 2$ of LG2E74SP8W with the hypothesis $2 \\ne 0$ in the residue field. It asserts existence only. It has no $\\varepsilon$-factors and no uniqueness clause, so it does not fix $\\mathrm{rec}_2$ on the supercuspidal representations, where all L-factors are $1$: the fidelity check F3 twists $\\mathrm{rec}_2$ on these representations by a quadratic character and keeps all the conditions. LG453577KN has the explicit form on the representations that are not supercuspidal."
