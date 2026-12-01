@@ -15,7 +15,8 @@ parts:
     statement: Let F be a finite field of odd characteristic, B a nondegenerate alternating form on a finite dimensional F-space W, and psi a nontrivial character of F. The Heisenberg group of B has an irreducible representation with central character psi, of dimension q^n where dim W = 2n, and any two such representations are isomorphic.
     lean: Langlands.HeisenbergWeilFinite
     cost: 2
-    status: stated
+    status: done
+    result: Proved with no hypothesis in tamnd/langlands-lean#311, merged as a782fde. Parts 1 and 3 of Langlands.HeisenbergWeilFinite are Langlands.HeisenbergWeil.stoneVonNeumann, and Langlands.heisenbergWeilFinite proves the statement. The record of the build at e98a846 has the theorem with the axioms propext, Classical.choice and Quot.sound only. The check found no gap.
   - id: P2
     title: The Weil representation of the finite symplectic group
     where: Section 1.3 and Section 1.6, the linearization of the projective Weil representation over Sp of the finite symplectic space
@@ -23,7 +24,8 @@ parts:
     lean: Langlands.HeisenbergWeilFinite
     uses: [P1]
     cost: 3
-    status: stated
+    status: done
+    result: Proved with no hypothesis in tamnd/langlands-lean#311, merged as a782fde. Part 2 of Langlands.HeisenbergWeilFinite is proved in Langlands/Local/Weil.lean by the action of the parabolic subgroup on the Schrödinger model and a transfer argument, without Gauss sums. The record of the build at e98a846 has the theorem with the axioms propext, Classical.choice and Quot.sound only. The check found no gap.
   - id: P3
     title: The comparison of the Fourier-Weil and the lattice Weil representations
     where: Section 2.5, Lemma 2.5.1 and Theorem 2.5.3
@@ -47,4 +49,4 @@ parts:
     cost: 1
     status: proposed
 letters: []
-notes: P1, P2 and P5 are classical results that the preprint uses (Gérardin 1977 for P1 and P2). P1 and P2 are step 2 of Target T (spec 04.12), and their check does not test a new claim of the preprint. P3 is the first part that tests a new claim, and P4 is one step of its Lemma 2.5.1. The Lean proofs of P1 and P2 (Langlands.heisenbergWeilFinite), of P4 (Langlands.quadraticChar_neg_sq_eq) and of P5 (Langlands.sum_addChar_mul_sq and Langlands.sum_addChar_sq_sq) are in the open pull request tamnd/langlands-lean#311. P1 and P2 stay stated until it merges, and P4 and P5 stay proposed until it merges and a person accepts them. The first R1 report is reports/2026-12-01-r1-arXiv-2611-31396.md. The record follows v1 of the preprint. No letter is sent; a letter is for a person to send (spec 14.4).
+notes: P1, P2 and P5 are classical results that the preprint uses (Gérardin 1977 for P1 and P2). P1 and P2 are step 2 of Target T (spec 04.12), and their check does not test a new claim of the preprint. P3 is the first part that tests a new claim, and P4 is one step of its Lemma 2.5.1. The Lean proofs of P1 and P2 (Langlands.heisenbergWeilFinite), of P4 (Langlands.quadraticChar_neg_sq_eq) and of P5 (Langlands.sum_addChar_mul_sq and Langlands.sum_addChar_sq_sq) are in tamnd/langlands-lean#311, merged as a782fde, and in the record of the build at e98a846. P1 and P2 are done. P4 and P5 stay proposed until a person accepts them (spec 10.3). The first R1 report is reports/2026-12-01-r1-arXiv-2611-31396.md. The record follows v1 of the preprint. No letter is sent; a letter is for a person to send (spec 14.4).
