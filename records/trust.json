@@ -22,8 +22,8 @@
     {
       "id": "Q3",
       "question": "Does a second kernel accept it?",
-      "state": "not run",
-      "note": "The replay record is of commit 6531e9e, but records/lean.json is of commit e98a846."
+      "state": "yes",
+      "note": "On 2026-12-01 leanchecker --fresh, lean4lean, nanoda accepted commit e98a846."
     },
     {
       "id": "Q4",

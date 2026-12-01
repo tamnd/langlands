@@ -12,6 +12,7 @@ Each release has a section. The newest release is first.
 
 ### Changed
 
+- records/replay.json is the kernel replay of commit e98a846 of langlands-lean, from the trust workflow run 46655727699. leanchecker --fresh, lean4lean, nanoda and lake comparator --paranoid accepted it. Row Q3 of records/trust.json and of the R1 report is yes.
 - records/lean.json is the record of the Lean build at commit e98a846 (9414 declarations, 0 with sorry), and records/trust.json its trust report. The commit has tamnd/langlands-lean#311 and #312. Row Q4 of the trust report is no: six statement files of langlands-lean are not in its manifests/statements.sha256.
 - The parts P1 and P2 of the Fintzen-Kaletha claim record are done, and the R1 report answers Q0, Q1 and Q2 with yes.
 - Row Q3 of the R1 report records that nanoda accepted commit e98a846 of langlands-lean. The other checkers of the trust run were still running.
