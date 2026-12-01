@@ -1,41 +1,41 @@
 {
-  "updated": "2026-11-26",
+  "updated": "2026-12-01",
   "checks": [
     {
       "id": "Q0",
       "question": "Is the source the one that the site describes?",
       "state": "yes",
-      "note": "records/lean.json and the checkout of langlands-lean are both at commit 6531e9e."
+      "note": "records/lean.json and the checkout of langlands-lean are both at commit e98a846."
     },
     {
       "id": "Q1",
       "question": "Does it build?",
       "state": "yes",
-      "note": "records/lean.json is the record of the build of commit 6531e9e with Lean 4.35.0 and Mathlib v4.35.0 on 2026-11-26. lgl trust reads the record and does not build."
+      "note": "records/lean.json is the record of the build of commit e98a846 with Lean 4.36.0 and Mathlib v4.36.0 on 2026-12-01. lgl trust reads the record and does not build."
     },
     {
       "id": "Q2",
       "question": "Which axioms do the top theorems use?",
       "state": "yes",
-      "note": "The nodes name 59 declarations, and records/lean.json has 59 of them. Each of them uses only propext, Classical.choice and Quot.sound. The record has a complete proof for 14 nodes."
+      "note": "The nodes name 61 declarations, and records/lean.json has 61 of them. Each of them uses only propext, Classical.choice and Quot.sound. The record has a complete proof for 15 nodes."
     },
     {
       "id": "Q3",
       "question": "Does a second kernel accept it?",
-      "state": "yes",
-      "note": "On 2026-11-26 leanchecker --fresh, lean4lean, nanoda accepted commit 6531e9e."
+      "state": "not run",
+      "note": "The replay record is of commit 6531e9e, but records/lean.json is of commit e98a846."
     },
     {
       "id": "Q4",
       "question": "Do the proved theorems have the pinned statements?",
-      "state": "yes",
-      "note": "On 2026-11-26 lake comparator matched each proof of commit 6531e9e to its pinned statement. The statement files match manifests/statements.sha256."
+      "state": "no",
+      "note": "Langlands/Statements/BreuilMezard.lean is not in manifests/statements.sha256. Langlands/Statements/BreuilMezardFull.lean is not in manifests/statements.sha256. Langlands/Statements/SerreStrong.lean is not in manifests/statements.sha256. Langlands/Statements/SerreWeight.lean is not in manifests/statements.sha256. Langlands/Statements/Shapes.lean is not in manifests/statements.sha256. Langlands/Statements/TorusGeneral.lean is not in manifests/statements.sha256."
     },
     {
       "id": "Q5",
       "question": "Do the statements mean what the docstrings say?",
       "state": "open",
-      "note": "0 of the 42 Lean statements of the map pass the fidelity checks of their class (spec 06.3). 4 have an entry in records/fidelity.json."
+      "note": "1 of the 43 Lean statements of the map pass the fidelity checks of their class (spec 06.3). 8 have an entry in records/fidelity.json."
     },
     {
       "id": "Q6",
@@ -58,11 +58,11 @@
   ],
   "lean": {
     "repository": "https://github.com/tamnd/langlands-lean",
-    "commit": "6531e9e9dcf23ccd9de967feff4ce2fc9685f59b",
-    "toolchain": "4.35.0",
-    "mathlib": "v4.35.0",
-    "built": "2026-11-26",
-    "checkout": "6531e9e9dcf23ccd9de967feff4ce2fc9685f59b"
+    "commit": "e98a8462f218feb721dd5f4946825ac60d5614a1",
+    "toolchain": "4.36.0",
+    "mathlib": "v4.36.0",
+    "built": "2026-12-01",
+    "checkout": "e98a8462f218feb721dd5f4946825ac60d5614a1"
   },
   "replay": "records/replay.json",
   "theorems": [
@@ -236,13 +236,14 @@
     {
       "theorem": "Langlands.localLanglandsGL2_odd",
       "milestone": "S5",
-      "status": "not in the map",
+      "node": "LG7F2T4JT0",
+      "status": "proved",
       "checks": [
         {
           "id": "Q2",
           "question": "Which axioms does the theorem use?",
-          "state": "not run",
-          "note": "The record of the build has no proof Langlands.localLanglandsGL2_odd."
+          "state": "yes",
+          "note": "The proof uses Classical.choice, Quot.sound, propext."
         },
         {
           "id": "Q5",
@@ -659,6 +660,17 @@
       ]
     },
     {
+      "name": "Langlands.LocalLanglandsGL2Odd",
+      "node": "LG7F2T4JT0",
+      "role": "statement",
+      "found": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
       "name": "Langlands.LocalLanglandsGSp4",
       "node": "LGQCVGBMVA",
       "role": "statement",
@@ -925,6 +937,17 @@
     {
       "name": "Langlands.heckeFunctionalEquationAt_rat",
       "node": "LG01JZBNVC",
+      "role": "proof",
+      "found": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Langlands.localLanglandsGL2_odd",
+      "node": "LG7F2T4JT0",
       "role": "proof",
       "found": true,
       "axioms": [

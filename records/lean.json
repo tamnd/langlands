@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/tamnd/langlands-lean",
-  "commit": "0e44cd45f43d918956b4d0b5e33fa5dbac719fde",
+  "commit": "e98a8462f218feb721dd5f4946825ac60d5614a1",
   "toolchain": "4.36.0",
   "mathlib": "v4.36.0",
   "built": "2026-12-01",
@@ -1467,10 +1467,43 @@
       ],
       "type": "∀ {G : Type u_1} [inst : Group G] {V : Type u_2} [inst_1 : AddCommGroup V] [inst_2 : Module ℂ V] [Nontrivial V]\n  (Λ : Representation ℂ G V) (g : G) {c c' : ℂ}, c • Λ g = c' • Λ g → c = c'"
     },
+    "Langlands.DiscreteSeriesEllipticDetermined": {
+      "kind": "def",
+      "file": "Langlands/Local/JacquetLanglandsReduction.lean",
+      "line": 98,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "Prop"
+    },
+    "Langlands.DiscreteSeriesHasEllipticCharacter": {
+      "kind": "def",
+      "file": "Langlands/Local/JacquetLanglandsReduction.lean",
+      "line": 92,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "Prop"
+    },
     "Langlands.EichlerShimuraDeligne": {
       "kind": "def",
       "file": "Langlands/Statements/Galois.lean",
       "line": 123,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "Prop"
+    },
+    "Langlands.EllipticHasQuaternionMatch": {
+      "kind": "def",
+      "file": "Langlands/Local/JacquetLanglandsReduction.lean",
+      "line": 116,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -7710,7 +7743,7 @@
     "Langlands.GL2.weyl_mul_diagTorus_mul_weyl": {
       "kind": "theorem",
       "file": "Langlands/Smooth/Steinberg.lean",
-      "line": 72,
+      "line": 73,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -15677,6 +15710,50 @@
       ],
       "type": "∀ {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {e e' : ℕ},\n  Langlands.HasHilbertSamuelMultiplicity R e → Langlands.HasHilbertSamuelMultiplicity R e' → e = e'"
     },
+    "Langlands.HasJLCharacterIdentity": {
+      "kind": "def",
+      "file": "Langlands/Local/JacquetLanglandsReduction.lean",
+      "line": 75,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(K : Type u) →\n  [inst : Field K] →\n    [inst_1 : TopologicalSpace K] →\n      (D : Type u) →\n        [inst_2 : DivisionRing D] →\n          [inst_3 : Algebra K D] →\n            [FiniteDimensional K D] →\n              [inst_5 : TopologicalSpace D] → Langlands.SmoothRep (GL (Fin 2) K) → Langlands.SmoothRep Dˣ → Prop"
+    },
+    "Langlands.HasJLCharacterIdentity.iso_left": {
+      "kind": "theorem",
+      "file": "Langlands/Local/JacquetLanglandsReduction.lean",
+      "line": 152,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u} [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K]\n  [inst_3 : IsNonarchimedeanLocalField K] {D : Type u} [inst_4 : DivisionRing D] [inst_5 : Algebra K D]\n  [inst_6 : FiniteDimensional K D] [inst_7 : TopologicalSpace D] {π₁ π₂ : Langlands.IrrRep (GL (Fin 2) K)}\n  {σ : Langlands.SmoothRep Dˣ},\n  Langlands.IsDiscreteSeries K ↑π₁ →\n    Langlands.IsDiscreteSeries K ↑π₂ →\n      (∀ (π : Langlands.IrrRep (GL (Fin 2) K)),\n          Langlands.IsDiscreteSeries K ↑π →\n            ∀ (g : GL (Fin 2) K), Langlands.IsRegularElliptic K g → ∃ c, (↑π).IsCharacterValue g c) →\n        (∀ (π₁ π₂ : Langlands.IrrRep (GL (Fin 2) K)),\n            Langlands.IsDiscreteSeries K ↑π₁ →\n              Langlands.IsDiscreteSeries K ↑π₂ →\n                (∀ (g : GL (Fin 2) K),\n                    Langlands.IsRegularElliptic K g → ∃ c, (↑π₁).IsCharacterValue g c ∧ (↑π₂).IsCharacterValue g c) →\n                  (↑π₁).Iso ↑π₂) →\n          (∀ (g : GL (Fin 2) K), Langlands.IsRegularElliptic K g → ∃ d, Langlands.IsMatching K g d) →\n            ∀ {θ : Dˣ → ℂ},\n              σ.HasCharacter θ →\n                Langlands.HasJLCharacterIdentity K D (↑π₁) σ →\n                  Langlands.HasJLCharacterIdentity K D (↑π₂) σ → (↑π₁).Iso ↑π₂"
+    },
+    "Langlands.HasJLCharacterIdentity.iso_right": {
+      "kind": "theorem",
+      "file": "Langlands/Local/JacquetLanglandsReduction.lean",
+      "line": 136,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u} [inst : Field K] [inst_1 : TopologicalSpace K] {D : Type u} [inst_2 : DivisionRing D]\n  [inst_3 : Algebra K D] [inst_4 : FiniteDimensional K D] [inst_5 : TopologicalSpace D]\n  {π : Langlands.SmoothRep (GL (Fin 2) K)} {σ₁ σ₂ : Langlands.IrrRep Dˣ},\n  (∀ (g : GL (Fin 2) K), Langlands.IsRegularElliptic K g → ∃ c, π.IsCharacterValue g c) →\n    (∀ (σ : Langlands.IrrRep Dˣ), ∃ θ, (↑σ).HasCharacter θ) →\n      (∀ (σ₁ σ₂ : Langlands.IrrRep Dˣ) (θ₁ θ₂ : Dˣ → ℂ),\n          (↑σ₁).HasCharacter θ₁ →\n            (↑σ₂).HasCharacter θ₂ →\n              (∀ (g : GL (Fin 2) K) (d : Dˣ),\n                  Langlands.IsRegularElliptic K g → Langlands.IsMatching K g d → θ₁ d = θ₂ d) →\n                (↑σ₁).Iso ↑σ₂) →\n        Langlands.HasJLCharacterIdentity K D π ↑σ₁ → Langlands.HasJLCharacterIdentity K D π ↑σ₂ → (↑σ₁).Iso ↑σ₂"
+    },
+    "Langlands.HasJLCharacterIdentity.of_iso": {
+      "kind": "theorem",
+      "file": "Langlands/Local/JacquetLanglandsReduction.lean",
+      "line": 129,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u} [inst : Field K] [inst_1 : TopologicalSpace K] {D : Type u} [inst_2 : DivisionRing D]\n  [inst_3 : Algebra K D] [inst_4 : FiniteDimensional K D] [inst_5 : TopologicalSpace D]\n  {π₁ π₂ : Langlands.SmoothRep (GL (Fin 2) K)} {σ₁ σ₂ : Langlands.SmoothRep Dˣ},\n  Langlands.HasJLCharacterIdentity K D π₁ σ₁ → π₂.Iso π₁ → σ₁.Iso σ₂ → Langlands.HasJLCharacterIdentity K D π₂ σ₂"
+    },
     "Langlands.HasModuleHilbertSamuelMultiplicity": {
       "kind": "def",
       "file": "Langlands/Ring/HilbertSamuel.lean",
@@ -18617,6 +18694,835 @@
       ],
       "type": "∀ {A : Type u_1} [inst : Group A] {C : Subgroup A} {χ : ↥C →* ℂˣ} {W : Type u_2} [inst_1 : AddCommGroup W]\n  [inst_2 : Module ℂ W] (ρ : Representation ℂ A W) (μ : W →ₗ[ℂ] ℂ)\n  (hμ : ∀ (c : ↥C) (w : W), μ ((ρ ↑c) w) = ↑(χ c) * μ w), μ ≠ 0 → Langlands.Heisenberg.toInd ρ μ hμ ≠ 0"
     },
+    "Langlands.HeisenbergWeil.Heis": {
+      "kind": "inductive",
+      "file": "Langlands/Statements/HeisenbergWeil.lean",
+      "line": 54,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{F : Type u} →\n  {W : Type v} →\n    [inst : Field F] → [inst_1 : AddCommGroup W] → [inst_2 : Module F W] → LinearMap.BilinForm F W → Type (max u v)"
+    },
+    "Langlands.HeisenbergWeil.Heis.ctorIdx": {
+      "kind": "def",
+      "file": "Langlands/Statements/HeisenbergWeil.lean",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{F : Type u} →\n  {W : Type v} →\n    {inst : Field F} →\n      {inst_1 : AddCommGroup W} →\n        {inst_2 : Module F W} → {B : LinearMap.BilinForm F W} → Langlands.HeisenbergWeil.Heis B → ℕ"
+    },
+    "Langlands.HeisenbergWeil.Heis.ext": {
+      "kind": "theorem",
+      "file": "Langlands/Statements/HeisenbergWeil.lean",
+      "line": 55,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} {inst : Field F} {inst_1 : AddCommGroup W} {inst_2 : Module F W}\n  {B : LinearMap.BilinForm F W} {x y : Langlands.HeisenbergWeil.Heis B}, x.w = y.w → x.z = y.z → x = y"
+    },
+    "Langlands.HeisenbergWeil.Heis.ext_iff": {
+      "kind": "theorem",
+      "file": "Langlands/Statements/HeisenbergWeil.lean",
+      "line": 55,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} {inst : Field F} {inst_1 : AddCommGroup W} {inst_2 : Module F W}\n  {B : LinearMap.BilinForm F W} {x y : Langlands.HeisenbergWeil.Heis B}, x = y ↔ x.w = y.w ∧ x.z = y.z"
+    },
+    "Langlands.HeisenbergWeil.Heis.mk.inj": {
+      "kind": "theorem",
+      "file": "Langlands/Statements/HeisenbergWeil.lean",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} {inst : Field F} {inst_1 : AddCommGroup W} {inst_2 : Module F W}\n  {B : LinearMap.BilinForm F W} {w : W} {z : F} {w_1 : W} {z_1 : F},\n  { w := w, z := z } = { w := w_1, z := z_1 } → w = w_1 ∧ z = z_1"
+    },
+    "Langlands.HeisenbergWeil.Heis.mk.injEq": {
+      "kind": "theorem",
+      "file": "Langlands/Statements/HeisenbergWeil.lean",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} (w : W) (z : F) (w_1 : W) (z_1 : F),\n  ({ w := w, z := z } = { w := w_1, z := z_1 }) = (w = w_1 ∧ z = z_1)"
+    },
+    "Langlands.HeisenbergWeil.Heis.mk.sizeOf_spec": {
+      "kind": "theorem",
+      "file": "Langlands/Statements/HeisenbergWeil.lean",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} [inst_3 : SizeOf F] [inst_4 : SizeOf W] (w : W) (z : F),\n  sizeOf { w := w, z := z } = 1 + sizeOf w + sizeOf z"
+    },
+    "Langlands.HeisenbergWeil.Heis.noConfusionType": {
+      "kind": "def",
+      "file": "Langlands/Statements/HeisenbergWeil.lean",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "Sort u_1 →\n  {F : Type u} →\n    {W : Type v} →\n      [inst : Field F] →\n        [inst_1 : AddCommGroup W] →\n          [inst_2 : Module F W] →\n            {B : LinearMap.BilinForm F W} →\n              Langlands.HeisenbergWeil.Heis B →\n                {F' : Type u} →\n                  {W' : Type v} →\n                    [inst' : Field F'] →\n                      [inst'_1 : AddCommGroup W'] →\n                        [inst'_2 : Module F' W'] →\n                          {B' : LinearMap.BilinForm F' W'} → Langlands.HeisenbergWeil.Heis B' → Sort u_1"
+    },
+    "Langlands.HeisenbergWeil.Heis.w": {
+      "kind": "def",
+      "file": "Langlands/Statements/HeisenbergWeil.lean",
+      "line": 58,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{F : Type u} →\n  {W : Type v} →\n    [inst : Field F] →\n      [inst_1 : AddCommGroup W] →\n        [inst_2 : Module F W] → {B : LinearMap.BilinForm F W} → Langlands.HeisenbergWeil.Heis B → W"
+    },
+    "Langlands.HeisenbergWeil.Heis.z": {
+      "kind": "def",
+      "file": "Langlands/Statements/HeisenbergWeil.lean",
+      "line": 60,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{F : Type u} →\n  {W : Type v} →\n    [inst : Field F] →\n      [inst_1 : AddCommGroup W] →\n        [inst_2 : Module F W] → {B : LinearMap.BilinForm F W} → Langlands.HeisenbergWeil.Heis B → F"
+    },
+    "Langlands.HeisenbergWeil.IsHeisenbergRep": {
+      "kind": "def",
+      "file": "Langlands/Statements/HeisenbergWeil.lean",
+      "line": 124,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{F : Type u} →\n  {W : Type v} →\n    [inst : Field F] →\n      [inst_1 : AddCommGroup W] →\n        [inst_2 : Module F W] →\n          {B : LinearMap.BilinForm F W} →\n            {V : Type u_1} →\n              [inst_3 : AddCommGroup V] →\n                [inst_4 : Module ℂ V] → AddChar F ℂ → Representation ℂ (Langlands.HeisenbergWeil.Heis B) V → Prop"
+    },
+    "Langlands.HeisenbergWeil.IsLagrangian": {
+      "kind": "def",
+      "file": "Langlands/Local/StoneVonNeumann.lean",
+      "line": 137,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{F : Type u} →\n  {W : Type v} →\n    [inst : Field F] →\n      [inst_1 : AddCommGroup W] → [inst_2 : Module F W] → LinearMap.BilinForm F W → Submodule F W → Prop"
+    },
+    "Langlands.HeisenbergWeil.IsLagrangian.apply_eq_zero": {
+      "kind": "theorem",
+      "file": "Langlands/Local/StoneVonNeumann.lean",
+      "line": 161,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} {L : Submodule F W},\n  Langlands.HeisenbergWeil.IsLagrangian B L → ∀ {x y : W}, x ∈ L → y ∈ L → (B x) y = 0"
+    },
+    "Langlands.HeisenbergWeil.Sp": {
+      "kind": "def",
+      "file": "Langlands/Statements/HeisenbergWeil.lean",
+      "line": 100,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{F : Type u} →\n  {W : Type v} →\n    [inst : Field F] →\n      [inst_1 : AddCommGroup W] → [inst_2 : Module F W] → LinearMap.BilinForm F W → Subgroup (W ≃ₗ[F] W)"
+    },
+    "Langlands.HeisenbergWeil.card_quotient_sq": {
+      "kind": "theorem",
+      "file": "Langlands/Local/StoneVonNeumann.lean",
+      "line": 166,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} [Finite F] [FiniteDimensional F W],\n  B.Nondegenerate → ∀ {L : Submodule F W}, Langlands.HeisenbergWeil.IsLagrangian B L → Nat.card (W ⧸ L) ^ 2 = Nat.card W"
+    },
+    "Langlands.HeisenbergWeil.center": {
+      "kind": "def",
+      "file": "Langlands/Statements/HeisenbergWeil.lean",
+      "line": 96,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{F : Type u} →\n  {W : Type v} →\n    [inst : Field F] →\n      [inst_1 : AddCommGroup W] →\n        [inst_2 : Module F W] → {B : LinearMap.BilinForm F W} → F → Langlands.HeisenbergWeil.Heis B"
+    },
+    "Langlands.HeisenbergWeil.centerSubgroup": {
+      "kind": "def",
+      "file": "Langlands/Local/StoneVonNeumann.lean",
+      "line": 103,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{F : Type u} →\n  {W : Type v} →\n    [inst : Field F] →\n      [inst_1 : AddCommGroup W] →\n        [inst_2 : Module F W] → (B : LinearMap.BilinForm F W) → Subgroup (Langlands.HeisenbergWeil.Heis B)"
+    },
+    "Langlands.HeisenbergWeil.center_mem": {
+      "kind": "theorem",
+      "file": "Langlands/Local/StoneVonNeumann.lean",
+      "line": 117,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} (a : F), Langlands.HeisenbergWeil.center a ∈ Langlands.HeisenbergWeil.centerSubgroup B"
+    },
+    "Langlands.HeisenbergWeil.coe_lagChar": {
+      "kind": "theorem",
+      "file": "Langlands/Local/StoneVonNeumann.lean",
+      "line": 230,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} {L : Submodule F W} (hL : Langlands.HeisenbergWeil.IsLagrangian B L) (ψ : AddChar F ℂ)\n  (x : ↥(Langlands.HeisenbergWeil.lagSubgroup B L)), ↑((Langlands.HeisenbergWeil.lagChar hL ψ) x) = ψ (↑x).z"
+    },
+    "Langlands.HeisenbergWeil.coe_unitOf": {
+      "kind": "theorem",
+      "file": "Langlands/Local/StoneVonNeumann.lean",
+      "line": 219,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} [inst : Field F] (ψ : AddChar F ℂ) (a : F), ↑(Langlands.HeisenbergWeil.unitOf ψ a) = ψ a"
+    },
+    "Langlands.HeisenbergWeil.commutator_w": {
+      "kind": "theorem",
+      "file": "Langlands/Local/StoneVonNeumann.lean",
+      "line": 76,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} (x y : Langlands.HeisenbergWeil.Heis B), ⁅x, y⁆.w = 0"
+    },
+    "Langlands.HeisenbergWeil.commutator_z": {
+      "kind": "theorem",
+      "file": "Langlands/Local/StoneVonNeumann.lean",
+      "line": 82,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} (x y : Langlands.HeisenbergWeil.Heis B), ⁅x, y⁆.z = (B x.w) y.w - (B y.w) x.w"
+    },
+    "Langlands.HeisenbergWeil.commutator_z_of_isAlt": {
+      "kind": "theorem",
+      "file": "Langlands/Local/StoneVonNeumann.lean",
+      "line": 89,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W}, B.IsAlt → ∀ (x y : Langlands.HeisenbergWeil.Heis B), ⁅x, y⁆.z = 2 * (B x.w) y.w"
+    },
+    "Langlands.HeisenbergWeil.conj_of_mem_center": {
+      "kind": "theorem",
+      "file": "Langlands/Local/StoneVonNeumann.lean",
+      "line": 120,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} (a : Langlands.HeisenbergWeil.Heis B) {b : Langlands.HeisenbergWeil.Heis B},\n  b ∈ Langlands.HeisenbergWeil.centerSubgroup B → a * b * a⁻¹ = b"
+    },
+    "Langlands.HeisenbergWeil.coprime_index": {
+      "kind": "theorem",
+      "file": "Langlands/Local/Weil.lean",
+      "line": 349,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} {L : Submodule F W} [Finite F] [Finite W],\n  B.IsAlt →\n    Langlands.HeisenbergWeil.IsLagrangian B L →\n      ∀ {N : ℕ}, N ^ 2 = Nat.card W → (Langlands.HeisenbergWeil.parabolic L).index.Coprime N"
+    },
+    "Langlands.HeisenbergWeil.exists_equiv_svnRep": {
+      "kind": "theorem",
+      "file": "Langlands/Local/StoneVonNeumann.lean",
+      "line": 341,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} [Finite F] [Finite W] {L : Submodule F W}\n  {hL : Langlands.HeisenbergWeil.IsLagrangian B L} {ψ : AddChar F ℂ},\n  2 ≠ 0 →\n    B.IsAlt →\n      B.Nondegenerate →\n        ψ ≠ 1 →\n          ∀ {V : Type u_1} [inst_5 : AddCommGroup V] [inst_6 : Module ℂ V]\n            {ρ : Representation ℂ (Langlands.HeisenbergWeil.Heis B) V},\n            Langlands.HeisenbergWeil.IsHeisenbergRep ψ ρ →\n              ∃ e,\n                ∀ (h : Langlands.HeisenbergWeil.Heis B)\n                  (v : ↥(Langlands.Heisenberg.indSpace (Langlands.HeisenbergWeil.lagChar hL ψ))),\n                  e (((Langlands.HeisenbergWeil.svnRep hL ψ) h) v) = (ρ h) (e v)"
+    },
+    "Langlands.HeisenbergWeil.exists_intw": {
+      "kind": "theorem",
+      "file": "Langlands/Local/Weil.lean",
+      "line": 153,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} [Finite F] [Finite W] {L : Submodule F W}\n  {hL : Langlands.HeisenbergWeil.IsLagrangian B L} {ψ : AddChar F ℂ},\n  2 ≠ 0 →\n    B.IsAlt →\n      B.Nondegenerate →\n        ψ ≠ 1 →\n          ∀ (g : ↥(Langlands.HeisenbergWeil.Sp B)),\n            ∃ T,\n              Langlands.ProjectiveLift.Intw (Langlands.HeisenbergWeil.svnRep hL ψ) (Langlands.HeisenbergWeil.spAut B) g\n                T"
+    },
+    "Langlands.HeisenbergWeil.exists_isLagrangian": {
+      "kind": "theorem",
+      "file": "Langlands/Local/StoneVonNeumann.lean",
+      "line": 141,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} [FiniteDimensional F W], B.IsAlt → ∃ L, Langlands.HeisenbergWeil.IsLagrangian B L"
+    },
+    "Langlands.HeisenbergWeil.exists_ne_one": {
+      "kind": "theorem",
+      "file": "Langlands/Local/StoneVonNeumann.lean",
+      "line": 234,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} [inst : Field F] {ψ : AddChar F ℂ}, ψ ≠ 1 → ∀ {u : F}, u ≠ 0 → ∃ s, ψ (s * u) ≠ 1"
+    },
+    "Langlands.HeisenbergWeil.finite_sp": {
+      "kind": "theorem",
+      "file": "Langlands/Local/Weil.lean",
+      "line": 308,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} [Finite W], Finite ↥(Langlands.HeisenbergWeil.Sp B)"
+    },
+    "Langlands.HeisenbergWeil.finrank_svnRep_sq": {
+      "kind": "theorem",
+      "file": "Langlands/Local/StoneVonNeumann.lean",
+      "line": 334,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} [Finite F] [Finite W] {L : Submodule F W}\n  {hL : Langlands.HeisenbergWeil.IsLagrangian B L} {ψ : AddChar F ℂ},\n  2 ≠ 0 →\n    B.IsAlt →\n      B.Nondegenerate →\n        ψ ≠ 1 →\n          Module.finrank ℂ ↥(Langlands.Heisenberg.indSpace (Langlands.HeisenbergWeil.lagChar hL ψ)) ^ 2 = Nat.card W"
+    },
+    "Langlands.HeisenbergWeil.fixedPoints_unipotent": {
+      "kind": "theorem",
+      "file": "Langlands/Local/Weil.lean",
+      "line": 314,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} {L : Submodule F W},\n  B.IsAlt →\n    Langlands.HeisenbergWeil.IsLagrangian B L →\n      MulAction.fixedPoints (↥(Langlands.HeisenbergWeil.unipotent L))\n          (↥(Langlands.HeisenbergWeil.Sp B) ⧸ Langlands.HeisenbergWeil.parabolic L) =\n        {↑1}"
+    },
+    "Langlands.HeisenbergWeil.index_lagSubgroup": {
+      "kind": "theorem",
+      "file": "Langlands/Local/StoneVonNeumann.lean",
+      "line": 282,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} {L : Submodule F W}, (Langlands.HeisenbergWeil.lagSubgroup B L).index = Nat.card (W ⧸ L)"
+    },
+    "Langlands.HeisenbergWeil.index_parabolic_modEq": {
+      "kind": "theorem",
+      "file": "Langlands/Local/Weil.lean",
+      "line": 337,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} {L : Submodule F W} [Finite F] [Finite W],\n  B.IsAlt →\n    Langlands.HeisenbergWeil.IsLagrangian B L → (Langlands.HeisenbergWeil.parabolic L).index ≡ 1 [MOD ringChar F]"
+    },
+    "Langlands.HeisenbergWeil.instFiniteHeis": {
+      "kind": "theorem",
+      "file": "Langlands/Local/StoneVonNeumann.lean",
+      "line": 95,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} [Finite F] [Finite W], Finite (Langlands.HeisenbergWeil.Heis B)"
+    },
+    "Langlands.HeisenbergWeil.instFiniteIndexHeisCenterSubgroup": {
+      "kind": "theorem",
+      "file": "Langlands/Local/StoneVonNeumann.lean",
+      "line": 315,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} [Finite F] [Finite W], (Langlands.HeisenbergWeil.centerSubgroup B).FiniteIndex"
+    },
+    "Langlands.HeisenbergWeil.instGroupHeis": {
+      "kind": "def",
+      "file": "Langlands/Statements/HeisenbergWeil.lean",
+      "line": 64,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{F : Type u} →\n  {W : Type v} →\n    [inst : Field F] →\n      [inst_1 : AddCommGroup W] →\n        [inst_2 : Module F W] → {B : LinearMap.BilinForm F W} → Group (Langlands.HeisenbergWeil.Heis B)"
+    },
+    "Langlands.HeisenbergWeil.instNormalHeisCenterSubgroup": {
+      "kind": "theorem",
+      "file": "Langlands/Local/StoneVonNeumann.lean",
+      "line": 129,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W}, (Langlands.HeisenbergWeil.centerSubgroup B).Normal"
+    },
+    "Langlands.HeisenbergWeil.inv_w": {
+      "kind": "theorem",
+      "file": "Langlands/Local/StoneVonNeumann.lean",
+      "line": 70,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} (x : Langlands.HeisenbergWeil.Heis B), x⁻¹.w = -x.w"
+    },
+    "Langlands.HeisenbergWeil.inv_z": {
+      "kind": "theorem",
+      "file": "Langlands/Local/StoneVonNeumann.lean",
+      "line": 73,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} (x : Langlands.HeisenbergWeil.Heis B), x⁻¹.z = -x.z + (B x.w) x.w"
+    },
+    "Langlands.HeisenbergWeil.isHeisenbergDatum": {
+      "kind": "theorem",
+      "file": "Langlands/Local/StoneVonNeumann.lean",
+      "line": 240,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} {L : Submodule F W},\n  2 ≠ 0 →\n    B.IsAlt →\n      B.Nondegenerate →\n        ∀ (hL : Langlands.HeisenbergWeil.IsLagrangian B L) {ψ : AddChar F ℂ},\n          ψ ≠ 1 →\n            Langlands.Heisenberg.IsHeisenbergDatum (Langlands.HeisenbergWeil.centerSubgroup B)\n              (Langlands.HeisenbergWeil.lagSubgroup B L) (Langlands.HeisenbergWeil.lagChar hL ψ)"
+    },
+    "Langlands.HeisenbergWeil.isHeisenbergRep_svnRep": {
+      "kind": "theorem",
+      "file": "Langlands/Local/StoneVonNeumann.lean",
+      "line": 327,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} [Finite F] [Finite W] {L : Submodule F W}\n  {hL : Langlands.HeisenbergWeil.IsLagrangian B L} {ψ : AddChar F ℂ},\n  2 ≠ 0 →\n    B.IsAlt →\n      B.Nondegenerate → ψ ≠ 1 → Langlands.HeisenbergWeil.IsHeisenbergRep ψ (Langlands.HeisenbergWeil.svnRep hL ψ)"
+    },
+    "Langlands.HeisenbergWeil.isPGroup_unipotent": {
+      "kind": "theorem",
+      "file": "Langlands/Local/Weil.lean",
+      "line": 266,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} {L : Submodule F W}, IsPGroup (ringChar F) ↥(Langlands.HeisenbergWeil.unipotent L)"
+    },
+    "Langlands.HeisenbergWeil.lagChar": {
+      "kind": "def",
+      "file": "Langlands/Local/StoneVonNeumann.lean",
+      "line": 222,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{F : Type u} →\n  {W : Type v} →\n    [inst : Field F] →\n      [inst_1 : AddCommGroup W] →\n        [inst_2 : Module F W] →\n          {B : LinearMap.BilinForm F W} →\n            {L : Submodule F W} →\n              Langlands.HeisenbergWeil.IsLagrangian B L →\n                AddChar F ℂ → ↥(Langlands.HeisenbergWeil.lagSubgroup B L) →* ℂˣ"
+    },
+    "Langlands.HeisenbergWeil.lagSubgroup": {
+      "kind": "def",
+      "file": "Langlands/Local/StoneVonNeumann.lean",
+      "line": 204,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{F : Type u} →\n  {W : Type v} →\n    [inst : Field F] →\n      [inst_1 : AddCommGroup W] →\n        [inst_2 : Module F W] →\n          (B : LinearMap.BilinForm F W) → Submodule F W → Subgroup (Langlands.HeisenbergWeil.Heis B)"
+    },
+    "Langlands.HeisenbergWeil.mem_centerSubgroup": {
+      "kind": "theorem",
+      "file": "Langlands/Local/StoneVonNeumann.lean",
+      "line": 114,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} {x : Langlands.HeisenbergWeil.Heis B},\n  x ∈ Langlands.HeisenbergWeil.centerSubgroup B ↔ x.w = 0"
+    },
+    "Langlands.HeisenbergWeil.mem_lagSubgroup": {
+      "kind": "theorem",
+      "file": "Langlands/Local/StoneVonNeumann.lean",
+      "line": 211,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} {L : Submodule F W} {x : Langlands.HeisenbergWeil.Heis B},\n  x ∈ Langlands.HeisenbergWeil.lagSubgroup B L ↔ x.w ∈ L"
+    },
+    "Langlands.HeisenbergWeil.mem_parabolic": {
+      "kind": "theorem",
+      "file": "Langlands/Local/Weil.lean",
+      "line": 103,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} {L : Submodule F W} {g : ↥(Langlands.HeisenbergWeil.Sp B)},\n  g ∈ Langlands.HeisenbergWeil.parabolic L ↔ ∀ (x : W), ↑g x ∈ L ↔ x ∈ L"
+    },
+    "Langlands.HeisenbergWeil.mem_parabolic_of_conj": {
+      "kind": "theorem",
+      "file": "Langlands/Local/Weil.lean",
+      "line": 274,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} {L : Submodule F W} (hB : B.IsAlt),\n  Langlands.HeisenbergWeil.IsLagrangian B L →\n    ∀ (g : ↥(Langlands.HeisenbergWeil.Sp B)),\n      (∀ l ∈ L, g⁻¹ * ⟨Langlands.HeisenbergWeil.transvection B hB l, ⋯⟩ * g ∈ Langlands.HeisenbergWeil.parabolic L) →\n        g ∈ Langlands.HeisenbergWeil.parabolic L"
+    },
+    "Langlands.HeisenbergWeil.mul_def": {
+      "kind": "theorem",
+      "file": "Langlands/Statements/HeisenbergWeil.lean",
+      "line": 93,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} (x y : Langlands.HeisenbergWeil.Heis B),\n  x * y = { w := x.w + y.w, z := x.z + y.z + (B x.w) y.w }"
+    },
+    "Langlands.HeisenbergWeil.mul_w": {
+      "kind": "theorem",
+      "file": "Langlands/Local/StoneVonNeumann.lean",
+      "line": 58,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} (x y : Langlands.HeisenbergWeil.Heis B), (x * y).w = x.w + y.w"
+    },
+    "Langlands.HeisenbergWeil.mul_z": {
+      "kind": "theorem",
+      "file": "Langlands/Local/StoneVonNeumann.lean",
+      "line": 61,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} (x y : Langlands.HeisenbergWeil.Heis B), (x * y).z = x.z + y.z + (B x.w) y.w"
+    },
+    "Langlands.HeisenbergWeil.nontrivial_of_isIrreducible": {
+      "kind": "theorem",
+      "file": "Langlands/Local/StoneVonNeumann.lean",
+      "line": 303,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V] {G : Type u_2} [inst_2 : Monoid G]\n  {ρ : Representation ℂ G V}, ρ.IsIrreducible → Nontrivial V"
+    },
+    "Langlands.HeisenbergWeil.one_w": {
+      "kind": "theorem",
+      "file": "Langlands/Local/StoneVonNeumann.lean",
+      "line": 64,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W}, Langlands.HeisenbergWeil.Heis.w 1 = 0"
+    },
+    "Langlands.HeisenbergWeil.one_z": {
+      "kind": "theorem",
+      "file": "Langlands/Local/StoneVonNeumann.lean",
+      "line": 67,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W}, Langlands.HeisenbergWeil.Heis.z 1 = 0"
+    },
+    "Langlands.HeisenbergWeil.parMap": {
+      "kind": "def",
+      "file": "Langlands/Local/Weil.lean",
+      "line": 109,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{F : Type u} →\n  {W : Type v} →\n    [inst : Field F] →\n      [inst_1 : AddCommGroup W] →\n        [inst_2 : Module F W] →\n          {B : LinearMap.BilinForm F W} →\n            {L : Submodule F W} →\n              (hL : Langlands.HeisenbergWeil.IsLagrangian B L) →\n                (ψ : AddChar F ℂ) →\n                  ↥(Langlands.HeisenbergWeil.parabolic L) →\n                    ↥(Langlands.Heisenberg.indSpace (Langlands.HeisenbergWeil.lagChar hL ψ)) →ₗ[ℂ]\n                      ↥(Langlands.Heisenberg.indSpace (Langlands.HeisenbergWeil.lagChar hL ψ))"
+    },
+    "Langlands.HeisenbergWeil.parMap_apply": {
+      "kind": "theorem",
+      "file": "Langlands/Local/Weil.lean",
+      "line": 119,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} {L : Submodule F W} (hL : Langlands.HeisenbergWeil.IsLagrangian B L) (ψ : AddChar F ℂ)\n  (g : ↥(Langlands.HeisenbergWeil.parabolic L))\n  (f : ↥(Langlands.Heisenberg.indSpace (Langlands.HeisenbergWeil.lagChar hL ψ))) (x : Langlands.HeisenbergWeil.Heis B),\n  ↑((Langlands.HeisenbergWeil.parMap hL ψ g) f) x = ↑f ((Langlands.HeisenbergWeil.spAct (↑g)⁻¹) x)"
+    },
+    "Langlands.HeisenbergWeil.parRep": {
+      "kind": "def",
+      "file": "Langlands/Local/Weil.lean",
+      "line": 124,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{F : Type u} →\n  {W : Type v} →\n    [inst : Field F] →\n      [inst_1 : AddCommGroup W] →\n        [inst_2 : Module F W] →\n          {B : LinearMap.BilinForm F W} →\n            {L : Submodule F W} →\n              (hL : Langlands.HeisenbergWeil.IsLagrangian B L) →\n                (ψ : AddChar F ℂ) →\n                  ↥(Langlands.HeisenbergWeil.parabolic L) →*\n                    Module.End ℂ ↥(Langlands.Heisenberg.indSpace (Langlands.HeisenbergWeil.lagChar hL ψ))"
+    },
+    "Langlands.HeisenbergWeil.parRep_comm": {
+      "kind": "theorem",
+      "file": "Langlands/Local/Weil.lean",
+      "line": 137,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} {L : Submodule F W} (hL : Langlands.HeisenbergWeil.IsLagrangian B L) (ψ : AddChar F ℂ)\n  (g : ↥(Langlands.HeisenbergWeil.parabolic L)) (h : Langlands.HeisenbergWeil.Heis B),\n  (Langlands.HeisenbergWeil.parRep hL ψ) g * (Langlands.HeisenbergWeil.svnRep hL ψ) h =\n    (Langlands.HeisenbergWeil.svnRep hL ψ) (((Langlands.HeisenbergWeil.spAut B) ↑g) h) *\n      (Langlands.HeisenbergWeil.parRep hL ψ) g"
+    },
+    "Langlands.HeisenbergWeil.parabolic": {
+      "kind": "def",
+      "file": "Langlands/Local/Weil.lean",
+      "line": 93,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{F : Type u} →\n  {W : Type v} →\n    [inst : Field F] →\n      [inst_1 : AddCommGroup W] →\n        [inst_2 : Module F W] →\n          {B : LinearMap.BilinForm F W} → Submodule F W → Subgroup ↥(Langlands.HeisenbergWeil.Sp B)"
+    },
+    "Langlands.HeisenbergWeil.spAct": {
+      "kind": "def",
+      "file": "Langlands/Statements/HeisenbergWeil.lean",
+      "line": 111,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{F : Type u} →\n  {W : Type v} →\n    [inst : Field F] →\n      [inst_1 : AddCommGroup W] →\n        [inst_2 : Module F W] →\n          {B : LinearMap.BilinForm F W} →\n            ↥(Langlands.HeisenbergWeil.Sp B) → Langlands.HeisenbergWeil.Heis B →* Langlands.HeisenbergWeil.Heis B"
+    },
+    "Langlands.HeisenbergWeil.spAct_apply_inv": {
+      "kind": "theorem",
+      "file": "Langlands/Local/Weil.lean",
+      "line": 69,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} (g : ↥(Langlands.HeisenbergWeil.Sp B)) (x : Langlands.HeisenbergWeil.Heis B),\n  (Langlands.HeisenbergWeil.spAct g) ((Langlands.HeisenbergWeil.spAct g⁻¹) x) = x"
+    },
+    "Langlands.HeisenbergWeil.spAct_inv_apply": {
+      "kind": "theorem",
+      "file": "Langlands/Local/Weil.lean",
+      "line": 65,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} (g : ↥(Langlands.HeisenbergWeil.Sp B)) (x : Langlands.HeisenbergWeil.Heis B),\n  (Langlands.HeisenbergWeil.spAct g⁻¹) ((Langlands.HeisenbergWeil.spAct g) x) = x"
+    },
+    "Langlands.HeisenbergWeil.spAct_mul": {
+      "kind": "theorem",
+      "file": "Langlands/Local/Weil.lean",
+      "line": 62,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} (g g' : ↥(Langlands.HeisenbergWeil.Sp B)) (x : Langlands.HeisenbergWeil.Heis B),\n  (Langlands.HeisenbergWeil.spAct (g * g')) x =\n    (Langlands.HeisenbergWeil.spAct g) ((Langlands.HeisenbergWeil.spAct g') x)"
+    },
+    "Langlands.HeisenbergWeil.spAct_w": {
+      "kind": "theorem",
+      "file": "Langlands/Local/Weil.lean",
+      "line": 56,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} (g : ↥(Langlands.HeisenbergWeil.Sp B)) (x : Langlands.HeisenbergWeil.Heis B),\n  ((Langlands.HeisenbergWeil.spAct g) x).w = ↑g x.w"
+    },
+    "Langlands.HeisenbergWeil.spAct_z": {
+      "kind": "theorem",
+      "file": "Langlands/Local/Weil.lean",
+      "line": 59,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} (g : ↥(Langlands.HeisenbergWeil.Sp B)) (x : Langlands.HeisenbergWeil.Heis B),\n  ((Langlands.HeisenbergWeil.spAct g) x).z = x.z"
+    },
+    "Langlands.HeisenbergWeil.spAut": {
+      "kind": "def",
+      "file": "Langlands/Local/Weil.lean",
+      "line": 74,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{F : Type u} →\n  {W : Type v} →\n    [inst : Field F] →\n      [inst_1 : AddCommGroup W] →\n        [inst_2 : Module F W] →\n          (B : LinearMap.BilinForm F W) → ↥(Langlands.HeisenbergWeil.Sp B) →* MulAut (Langlands.HeisenbergWeil.Heis B)"
+    },
+    "Langlands.HeisenbergWeil.spAut_apply": {
+      "kind": "theorem",
+      "file": "Langlands/Local/Weil.lean",
+      "line": 85,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} (g : ↥(Langlands.HeisenbergWeil.Sp B)) (x : Langlands.HeisenbergWeil.Heis B),\n  ((Langlands.HeisenbergWeil.spAut B) g) x = (Langlands.HeisenbergWeil.spAct g) x"
+    },
+    "Langlands.HeisenbergWeil.stoneVonNeumann": {
+      "kind": "theorem",
+      "file": "Langlands/Local/StoneVonNeumann.lean",
+      "line": 372,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} [Finite F] [FiniteDimensional F W],\n  ringChar F ≠ 2 →\n    B.IsAlt →\n      B.Nondegenerate →\n        ∀ {ψ : AddChar F ℂ},\n          ψ ≠ 1 →\n            ∃ V x x_1 ρ,\n              Langlands.HeisenbergWeil.IsHeisenbergRep ψ ρ ∧\n                Module.finrank ℂ V ^ 2 = Nat.card W ∧\n                  ∀ (V' : Type w) [inst_5 : AddCommGroup V'] [inst_6 : Module ℂ V']\n                    (ρ' : Representation ℂ (Langlands.HeisenbergWeil.Heis B) V'),\n                    Langlands.HeisenbergWeil.IsHeisenbergRep ψ ρ' →\n                      ∃ e, ∀ (h : Langlands.HeisenbergWeil.Heis B) (v : V), e ((ρ h) v) = (ρ' h) (e v)"
+    },
+    "Langlands.HeisenbergWeil.svnRep": {
+      "kind": "def",
+      "file": "Langlands/Local/StoneVonNeumann.lean",
+      "line": 319,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{F : Type u} →\n  {W : Type v} →\n    [inst : Field F] →\n      [inst_1 : AddCommGroup W] →\n        [inst_2 : Module F W] →\n          {B : LinearMap.BilinForm F W} →\n            {L : Submodule F W} →\n              (hL : Langlands.HeisenbergWeil.IsLagrangian B L) →\n                (ψ : AddChar F ℂ) →\n                  Representation ℂ (Langlands.HeisenbergWeil.Heis B)\n                    ↥(Langlands.Heisenberg.indSpace (Langlands.HeisenbergWeil.lagChar hL ψ))"
+    },
+    "Langlands.HeisenbergWeil.transvection": {
+      "kind": "def",
+      "file": "Langlands/Local/Weil.lean",
+      "line": 194,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{F : Type u} →\n  {W : Type v} →\n    [inst : Field F] →\n      [inst_1 : AddCommGroup W] → [inst_2 : Module F W] → (B : LinearMap.BilinForm F W) → B.IsAlt → W → W ≃ₗ[F] W"
+    },
+    "Langlands.HeisenbergWeil.transvection.congr_simp": {
+      "kind": "theorem",
+      "file": "Langlands/Local/Weil.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  (B B_1 : LinearMap.BilinForm F W) (e_B : B = B_1) (hB : B.IsAlt) (l l_1 : W),\n  l = l_1 → Langlands.HeisenbergWeil.transvection B hB l = Langlands.HeisenbergWeil.transvection B_1 ⋯ l_1"
+    },
+    "Langlands.HeisenbergWeil.transvection_apply": {
+      "kind": "theorem",
+      "file": "Langlands/Local/Weil.lean",
+      "line": 205,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} (hB : B.IsAlt) (l x : W),\n  (Langlands.HeisenbergWeil.transvection B hB l) x = x + (B x) l • l"
+    },
+    "Langlands.HeisenbergWeil.transvection_mem_sp": {
+      "kind": "theorem",
+      "file": "Langlands/Local/Weil.lean",
+      "line": 208,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} (hB : B.IsAlt) (l : W),\n  Langlands.HeisenbergWeil.transvection B hB l ∈ Langlands.HeisenbergWeil.Sp B"
+    },
+    "Langlands.HeisenbergWeil.transvection_mem_unipotent": {
+      "kind": "theorem",
+      "file": "Langlands/Local/Weil.lean",
+      "line": 244,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} {L : Submodule F W} (hB : B.IsAlt),\n  Langlands.HeisenbergWeil.IsLagrangian B L →\n    ∀ {l : W}, l ∈ L → ⟨Langlands.HeisenbergWeil.transvection B hB l, ⋯⟩ ∈ Langlands.HeisenbergWeil.unipotent L"
+    },
+    "Langlands.HeisenbergWeil.unipotent": {
+      "kind": "def",
+      "file": "Langlands/Local/Weil.lean",
+      "line": 216,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{F : Type u} →\n  {W : Type v} →\n    [inst : Field F] →\n      [inst_1 : AddCommGroup W] →\n        [inst_2 : Module F W] →\n          {B : LinearMap.BilinForm F W} → Submodule F W → Subgroup ↥(Langlands.HeisenbergWeil.Sp B)"
+    },
+    "Langlands.HeisenbergWeil.unipotent_le_parabolic": {
+      "kind": "theorem",
+      "file": "Langlands/Local/Weil.lean",
+      "line": 234,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} {L : Submodule F W},\n  Langlands.HeisenbergWeil.unipotent L ≤ Langlands.HeisenbergWeil.parabolic L"
+    },
+    "Langlands.HeisenbergWeil.unipotent_pow_apply": {
+      "kind": "theorem",
+      "file": "Langlands/Local/Weil.lean",
+      "line": 255,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u} {W : Type v} [inst : Field F] [inst_1 : AddCommGroup W] [inst_2 : Module F W]\n  {B : LinearMap.BilinForm F W} {L : Submodule F W} {u : ↥(Langlands.HeisenbergWeil.Sp B)},\n  u ∈ Langlands.HeisenbergWeil.unipotent L → ∀ (n : ℕ) (x : W), ↑(u ^ n) x = x + n • (↑u x - x)"
+    },
+    "Langlands.HeisenbergWeil.unitOf": {
+      "kind": "def",
+      "file": "Langlands/Local/StoneVonNeumann.lean",
+      "line": 214,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{F : Type u} → [inst : Field F] → AddChar F ℂ → F → ℂˣ"
+    },
+    "Langlands.HeisenbergWeilFinite": {
+      "kind": "def",
+      "file": "Langlands/Statements/HeisenbergWeil.lean",
+      "line": 135,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "Prop"
+    },
     "Langlands.HodgeTateType": {
       "kind": "def",
       "file": "Langlands/Statements/BreuilMezard.lean",
@@ -18938,6 +19844,28 @@
       ],
       "type": "{G : Type u} →\n  [inst : Group G] →\n    [inst_1 : TopologicalSpace G] →\n      [IsTopologicalGroup G] → Langlands.IrrSmooth G → Langlands.IrrSmooth G → (θ : G →* ℂˣ) → IsOpen ↑θ.ker → Prop"
     },
+    "Langlands.IrrSmooth.exists_mk_eq": {
+      "kind": "theorem",
+      "file": "Langlands/Local/JacquetLanglandsReduction.lean",
+      "line": 186,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {G : Type u} [inst : Group G] [inst_1 : TopologicalSpace G] (x : Langlands.IrrSmooth G),\n  ∃ π, Langlands.IrrSmooth.mk π = x"
+    },
+    "Langlands.IrrSmooth.iso_of_mk_eq": {
+      "kind": "theorem",
+      "file": "Langlands/Local/JacquetLanglandsReduction.lean",
+      "line": 176,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {G : Type u} [inst : Group G] [inst_1 : TopologicalSpace G] {π π' : Langlands.IrrRep G},\n  Langlands.IrrSmooth.mk π = Langlands.IrrSmooth.mk π' → (↑π).Iso ↑π'"
+    },
     "Langlands.IrrSmooth.mk": {
       "kind": "def",
       "file": "Langlands/Statements/Smooth.lean",
@@ -18948,6 +19876,17 @@
         "propext"
       ],
       "type": "{G : Type u} → [inst : Group G] → [inst_1 : TopologicalSpace G] → Langlands.IrrRep G → Langlands.IrrSmooth G"
+    },
+    "Langlands.IrrSmooth.mk_eq_of_iso": {
+      "kind": "theorem",
+      "file": "Langlands/Local/JacquetLanglandsReduction.lean",
+      "line": 181,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {G : Type u} [inst : Group G] [inst_1 : TopologicalSpace G] {π π' : Langlands.IrrRep G},\n  (↑π).Iso ↑π' → Langlands.IrrSmooth.mk π = Langlands.IrrSmooth.mk π'"
     },
     "Langlands.IsAffineStable": {
       "kind": "def",
@@ -20873,6 +21812,17 @@
         "propext"
       ],
       "type": "∀ {K : Type u} [inst : Field K] [inst_1 : NumberField K] {m : ℕ} (self : Langlands.IsobaricCuspData K m),\n  ∑ j, self.size j = m"
+    },
+    "Langlands.JLCharacterIdentityExists": {
+      "kind": "def",
+      "file": "Langlands/Local/JacquetLanglandsReduction.lean",
+      "line": 82,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "Prop"
     },
     "Langlands.JacquetLanglandsGL2": {
       "kind": "def",
@@ -28511,6 +29461,28 @@
       ],
       "type": "∀ {F : Type u} [inst : Field F] {E : Type v} [inst_1 : Field E] [inst_2 : ValuativeRel E] [inst_3 : TopologicalSpace E]\n  [inst_4 : IsNonarchimedeanLocalField E] [inst_5 : Algebra F E] {n : ℕ} {α : E},\n  Langlands.LocalGL2.IsMinimalElt F n α →\n    ∀ (a : F), α - (algebraMap F E) a ≠ 0 ∧ Langlands.LocalGL1.ord E (α - (algebraMap F E) a) ≤ -↑n"
     },
+    "Langlands.LocalGL2.IsNSEquiv": {
+      "kind": "def",
+      "file": "Langlands/Local/LocalLanglandsGL2Explicit.lean",
+      "line": 53,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(K : Type u) →\n  [inst : Field K] →\n    [inst_1 : ValuativeRel K] →\n      [inst_2 : TopologicalSpace K] →\n        [inst_3 : IsNonarchimedeanLocalField K] →\n          Kˣ ≃ₜ* Langlands.WeilGroup.Ab K →\n            { x // x ∉ Langlands.LocalGL2.scClasses K } ≃ { y // y ∉ Langlands.LocalGL2.irrClasses K } → Prop"
+    },
+    "Langlands.LocalGL2.IsPositiveLevelEquiv": {
+      "kind": "def",
+      "file": "Langlands/Local/LocalLanglandsGL2Dyadic.lean",
+      "line": 422,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(K : Type u) →\n  [inst : Field K] →\n    [inst_1 : ValuativeRel K] →\n      [inst_2 : TopologicalSpace K] →\n        [inst_3 : IsNonarchimedeanLocalField K] →\n          Kˣ ≃ₜ* Langlands.WeilGroup.Ab K →\n            { x // x ∈ Langlands.LocalGL2.scClasses K ∧ x ∉ Langlands.LocalGL2.levelZeroClasses K } ≃\n                { y // y ∈ Langlands.LocalGL2.irrClasses K ∧ y ∉ Langlands.LocalGL2.levelZeroParams K } →\n              Prop"
+    },
     "Langlands.LocalGL2.IsScalarMat": {
       "kind": "def",
       "file": "Langlands/Local/GaloisTameParam.lean",
@@ -28663,6 +29635,17 @@
         "propext"
       ],
       "type": "(K : Type u) →\n  [inst : Field K] →\n    [inst_1 : ValuativeRel K] →\n      [inst_2 : TopologicalSpace K] →\n        [inst_3 : IsNonarchimedeanLocalField K] → (Langlands.WeilGroup K →* ℂˣ) → (Langlands.WeilGroup K →* ℂˣ) → Prop"
+    },
+    "Langlands.LocalGL2.IsSupercuspidalEquiv": {
+      "kind": "def",
+      "file": "Langlands/Local/LocalLanglandsGL2Dyadic.lean",
+      "line": 406,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(K : Type u) →\n  [inst : Field K] →\n    [inst_1 : ValuativeRel K] →\n      [inst_2 : TopologicalSpace K] →\n        [inst_3 : IsNonarchimedeanLocalField K] →\n          Kˣ ≃ₜ* Langlands.WeilGroup.Ab K →\n            { x // x ∈ Langlands.LocalGL2.scClasses K } ≃ { y // y ∈ Langlands.LocalGL2.irrClasses K } → Prop"
     },
     "Langlands.LocalGL2.IsTameQuadratic": {
       "kind": "def",
@@ -30503,6 +31486,17 @@
       ],
       "type": "∀ {K : Type u} [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K]\n  [inst_3 : IsNonarchimedeanLocalField K] (P : Langlands.LocalGL2.TamePair K), P.inv.inv.Iso P"
     },
+    "Langlands.LocalGL2.TamePair.inv_twist_rectUnr_iso": {
+      "kind": "theorem",
+      "file": "Langlands/Local/LocalLanglandsGL2Dyadic.lean",
+      "line": 340,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u} [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K]\n  [inst_3 : IsNonarchimedeanLocalField K] {P : Langlands.LocalGL2.TamePair K},\n  Langlands.LocalGL2.IsUnramifiedExt K ↥P.L →\n    (P.twist (Langlands.LocalGL2.rectUnr K) ⋯).inv.Iso (P.inv.twist (Langlands.LocalGL2.rectUnr K) ⋯)"
+    },
     "Langlands.LocalGL2.TamePair.iso_of_levelZeroClass_eq": {
       "kind": "theorem",
       "file": "Langlands/Local/LevelZeroDistinct.lean",
@@ -30568,6 +31562,17 @@
       ],
       "type": "∀ {K : Type u} [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K]\n  [inst_3 : IsNonarchimedeanLocalField K],\n  2 ≠ 0 →\n    ∀ {P Q : Langlands.LocalGL2.TamePair K} (hP : P.IsLevelZero) (hQ : Q.IsLevelZero),\n      P.Iso Q → P.levelZeroClass hP = Q.levelZeroClass hQ"
     },
+    "Langlands.LocalGL2.TamePair.levelZeroClass_eq_of_iso'": {
+      "kind": "theorem",
+      "file": "Langlands/Local/LocalLanglandsGL2Dyadic.lean",
+      "line": 269,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u} [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K]\n  [inst_3 : IsNonarchimedeanLocalField K] {P Q : Langlands.LocalGL2.TamePair K} (hP : P.IsLevelZero)\n  (hQ : Q.IsLevelZero), P.Iso Q → P.levelZeroClass hP = Q.levelZeroClass hQ"
+    },
     "Langlands.LocalGL2.TamePair.levelZeroClass_inv": {
       "kind": "theorem",
       "file": "Langlands/Local/LevelZeroUncovered.lean",
@@ -30578,6 +31583,17 @@
         "propext"
       ],
       "type": "∀ {K : Type u} [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K]\n  [inst_3 : IsNonarchimedeanLocalField K],\n  2 ≠ 0 →\n    ∀ {P : Langlands.LocalGL2.TamePair K} (h : P.IsLevelZero) {y : Langlands.IrrSmooth (GL (Fin 2) K)},\n      y.IsContragredient (P.levelZeroClass h) → y = P.inv.levelZeroClass ⋯"
+    },
+    "Langlands.LocalGL2.TamePair.levelZeroClass_inv'": {
+      "kind": "theorem",
+      "file": "Langlands/Local/LocalLanglandsGL2Dyadic.lean",
+      "line": 303,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u} [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K]\n  [inst_3 : IsNonarchimedeanLocalField K] {P : Langlands.LocalGL2.TamePair K} (h : P.IsLevelZero)\n  {y : Langlands.IrrSmooth (GL (Fin 2) K)}, y.IsContragredient (P.levelZeroClass h) → y = P.inv.levelZeroClass ⋯"
     },
     "Langlands.LocalGL2.TamePair.levelZeroClass_mem_scClasses": {
       "kind": "theorem",
@@ -30601,6 +31617,17 @@
       ],
       "type": "∀ {K : Type u} [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K]\n  [inst_3 : IsNonarchimedeanLocalField K],\n  2 ≠ 0 →\n    ∀ {P : Langlands.LocalGL2.TamePair K} (h : P.IsLevelZero) (ψ : Kˣ →* ℂˣ) (hψ : Langlands.IsSmoothChar K ψ)\n      {y : Langlands.IrrSmooth (GL (Fin 2) K)},\n      y.IsTwist (P.levelZeroClass h) (Langlands.detChar K 2 ψ) ⋯ → y = (P.twist ψ hψ).levelZeroClass ⋯"
     },
+    "Langlands.LocalGL2.TamePair.levelZeroClass_twist'": {
+      "kind": "theorem",
+      "file": "Langlands/Local/LocalLanglandsGL2Dyadic.lean",
+      "line": 288,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u} [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K]\n  [inst_3 : IsNonarchimedeanLocalField K] {P : Langlands.LocalGL2.TamePair K} (h : P.IsLevelZero) (ψ : Kˣ →* ℂˣ)\n  (hψ : Langlands.IsSmoothChar K ψ) {y : Langlands.IrrSmooth (GL (Fin 2) K)},\n  y.IsTwist (P.levelZeroClass h) (Langlands.detChar K 2 ψ) ⋯ → y = (P.twist ψ hψ).levelZeroClass ⋯"
+    },
     "Langlands.LocalGL2.TamePair.levelZeroSCRep": {
       "kind": "def",
       "file": "Langlands/Local/LevelZeroUncovered.lean",
@@ -30622,6 +31649,17 @@
         "propext"
       ],
       "type": "∀ {K : Type u} [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K]\n  [inst_3 : IsNonarchimedeanLocalField K],\n  2 ≠ 0 →\n    ∀ {P : Langlands.LocalGL2.TamePair K} (h : P.IsLevelZero) {χ : Kˣ →* ℂˣ} (hχ : Langlands.IsSmoothChar K χ)\n      (hm : Langlands.LocalGL2.IsLevelZeroMinimal (Langlands.LocalGL2.twistChar K (↥P.L) P.ξ χ)),\n      (P.levelZeroSCRep h).Iso (Langlands.LocalGL2.levelZeroTwistRep ⋯ P.ξ hχ hm)"
+    },
+    "Langlands.LocalGL2.TamePair.levelZeroSCRep_iso'": {
+      "kind": "theorem",
+      "file": "Langlands/Local/LocalLanglandsGL2Dyadic.lean",
+      "line": 263,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u} [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K]\n  [inst_3 : IsNonarchimedeanLocalField K] {P : Langlands.LocalGL2.TamePair K} (h : P.IsLevelZero) {χ : Kˣ →* ℂˣ}\n  (hχ : Langlands.IsSmoothChar K χ)\n  (hm : Langlands.LocalGL2.IsLevelZeroMinimal (Langlands.LocalGL2.twistChar K (↥P.L) P.ξ χ)),\n  (P.levelZeroSCRep h).Iso (Langlands.LocalGL2.levelZeroTwistRep ⋯ P.ξ hχ hm)"
     },
     "Langlands.LocalGL2.TamePair.levelZeroSCRep_props": {
       "kind": "theorem",
@@ -30685,6 +31723,17 @@
         "propext"
       ],
       "type": "∀ {K : Type u} [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K]\n  [inst_3 : IsNonarchimedeanLocalField K] {P : Langlands.LocalGL2.TamePair K} (h : P.IsLevelZero)\n  (π : Langlands.IrrRep (GL (Fin 2) K)), Langlands.IrrSmooth.mk π = P.levelZeroClass h ↔ (↑π).Iso (P.levelZeroSCRep h)"
+    },
+    "Langlands.LocalGL2.TamePair.mk_param_eq_iff_of_isLevelZero": {
+      "kind": "theorem",
+      "file": "Langlands/Local/LocalLanglandsGL2Dyadic.lean",
+      "line": 351,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u} [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K]\n  [inst_3 : IsNonarchimedeanLocalField K] {P Q : Langlands.LocalGL2.TamePair K},\n  P.IsLevelZero → Q.IsLevelZero → (Langlands.WDIso.mk P.param = Langlands.WDIso.mk Q.param ↔ P.Iso Q)"
     },
     "Langlands.LocalGL2.TamePair.noConfusionType": {
       "kind": "def",
@@ -30871,6 +31920,28 @@
         "propext"
       ],
       "type": "{K : Type u} →\n  [inst : Field K] →\n    [inst_1 : ValuativeRel K] →\n      [inst_2 : TopologicalSpace K] →\n        [inst_3 : IsNonarchimedeanLocalField K] →\n          Langlands.LocalGL2.TamePair K → (χ : Kˣ →* ℂˣ) → Langlands.IsSmoothChar K χ → Langlands.LocalGL2.TamePair K"
+    },
+    "Langlands.LocalGL2.TamePair.twist_comm_iso": {
+      "kind": "theorem",
+      "file": "Langlands/Local/LocalLanglandsGL2Dyadic.lean",
+      "line": 317,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u} [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K]\n  [inst_3 : IsNonarchimedeanLocalField K] (P : Langlands.LocalGL2.TamePair K) (χ : Kˣ →* ℂˣ)\n  (hχ : Langlands.IsSmoothChar K χ) (ψ : Kˣ →* ℂˣ) (hψ : Langlands.IsSmoothChar K ψ),\n  ((P.twist χ hχ).twist ψ hψ).Iso ((P.twist ψ hψ).twist χ hχ)"
+    },
+    "Langlands.LocalGL2.TamePair.twist_rectUnr_twist_rectUnr_iso": {
+      "kind": "theorem",
+      "file": "Langlands/Local/LocalLanglandsGL2Dyadic.lean",
+      "line": 327,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u} [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K]\n  [inst_3 : IsNonarchimedeanLocalField K] {P : Langlands.LocalGL2.TamePair K},\n  Langlands.LocalGL2.IsUnramifiedExt K ↥P.L →\n    ((P.twist (Langlands.LocalGL2.rectUnr K) ⋯).twist (Langlands.LocalGL2.rectUnr K) ⋯).Iso P"
     },
     "Langlands.LocalGL2.TamePair.twist_twist_inv": {
       "kind": "theorem",
@@ -35463,6 +36534,17 @@
       ],
       "type": "∀ {F : Type u} [inst : Field F] [inst_1 : ValuativeRel F] [inst_2 : TopologicalSpace F]\n  [inst_3 : IsNonarchimedeanLocalField F] {E : Type v} [inst_4 : Field E] [inst_5 : ValuativeRel E]\n  [inst_6 : TopologicalSpace E] [inst_7 : IsNonarchimedeanLocalField E] [inst_8 : Algebra F E]\n  [inst_9 : (ValuativeRel.valuation F).HasExtension (ValuativeRel.valuation E)] {A : Langlands.LocalGL2.ChainOrder}\n  {v : Module.Basis (Fin 2) F E} (hv : Langlands.LocalGL2.IsAdapted A v) {n : ℕ} {α : E}\n  [Algebra.IsQuadraticExtension F E],\n  Langlands.LocalGL2.IsMinimalElt F n α →\n    ∀ (m : ℕ),\n      ∃ k,\n        ((Langlands.LocalGL2.hOne hv m).subgroupOf (Langlands.LocalGL2.jOne hv m)).index =\n          ringChar (IsLocalRing.ResidueField ↥(ValuativeRel.valuation F).integer) ^ k"
     },
+    "Langlands.LocalGL2.exists_integral_add_galConj_eq_one": {
+      "kind": "theorem",
+      "file": "Langlands/Local/LocalLanglandsGL2Dyadic.lean",
+      "line": 77,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u} [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K]\n  [inst_3 : IsNonarchimedeanLocalField K] {L : IntermediateField K (AlgebraicClosure K)}\n  [inst_4 : Algebra.IsQuadraticExtension K ↥L] [inst_5 : Algebra.IsSeparable K ↥L],\n  Langlands.LocalGL2.IsUnramifiedExt K ↥L →\n    ∃ β ∈ Langlands.LocalGL1.ordBall (↥L) 0, β + (Langlands.LocalGL2.galConj K ↥L) β = 1"
+    },
     "Langlands.LocalGL2.exists_isCompact_isOpen_le": {
       "kind": "theorem",
       "file": "Langlands/Local/CIndSupercuspidal.lean",
@@ -35518,6 +36600,17 @@
       ],
       "type": "∀ {G : Type u_1} [inst : Monoid G] {W : Type u_2} [inst_1 : AddCommGroup W] [inst_2 : Module ℂ W]\n  [FiniteDimensional ℂ W] [Nontrivial W] (ρ : Representation ℂ G W), ∃ a, a.toRepresentation.IsIrreducible"
     },
+    "Langlands.LocalGL2.exists_isLanglandsMap_of_isSupercuspidalEquiv": {
+      "kind": "theorem",
+      "file": "Langlands/Local/LocalLanglandsGL2Dyadic.lean",
+      "line": 566,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u} [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K]\n  [inst_3 : IsNonarchimedeanLocalField K] (art : Kˣ ≃ₜ* Langlands.WeilGroup.Ab K)\n  (hart : Langlands.IsLocalArtinMap K art)\n  (es : { x // x ∈ Langlands.LocalGL2.scClasses K } ≃ { y // y ∈ Langlands.LocalGL2.irrClasses K }),\n  Langlands.LocalGL2.IsSupercuspidalEquiv K art es →\n    ∃ rec,\n      Langlands.IsLanglandsMap K art 2 rec ∧\n        (∀ (x : Langlands.IrrSmooth (GL (Fin 2) K)) (hx : x ∉ Langlands.LocalGL2.scClasses K),\n            rec x = ↑((Langlands.LocalGL2.nsEquiv art hart ⋯) ⟨x, hx⟩)) ∧\n          ∀ x ∈ Langlands.LocalGL2.scClasses K, rec x ∈ Langlands.LocalGL2.irrClasses K"
+    },
     "Langlands.LocalGL2.exists_isLanglandsMap_two": {
       "kind": "theorem",
       "file": "Langlands/Local/GL2Reduction.lean",
@@ -35528,6 +36621,17 @@
         "propext"
       ],
       "type": "∀ {K : Type u} [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K]\n  [inst_3 : IsNonarchimedeanLocalField K] (art : Kˣ ≃ₜ* Langlands.WeilGroup.Ab K),\n  Langlands.IsLocalArtinMap K art →\n    2 ≠ 0 → Langlands.LocalGL2.GL2OddInputs K art → ∃ rec, Langlands.IsLanglandsMap K art 2 rec"
+    },
+    "Langlands.LocalGL2.exists_isLanglandsMap_two_of_isNSEquiv": {
+      "kind": "theorem",
+      "file": "Langlands/Local/LocalLanglandsGL2Explicit.lean",
+      "line": 116,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u} [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K]\n  [inst_3 : IsNonarchimedeanLocalField K] (art : Kˣ ≃ₜ* Langlands.WeilGroup.Ab K),\n  Langlands.IsLocalArtinMap K art →\n    2 ≠ 0 →\n      Langlands.LocalGL2.ArtinCompat K →\n        Langlands.LocalGL2.TameParametrizationGL2 K →\n          Langlands.LocalGL2.GaloisTameParametrization K →\n            Langlands.LocalGL2.Rectifier K →\n              Langlands.LocalGL2.SupercuspidalLFactor K →\n                ∀ (e : { x // x ∉ Langlands.LocalGL2.scClasses K } ≃ { y // y ∉ Langlands.LocalGL2.irrClasses K }),\n                  Langlands.LocalGL2.IsNSEquiv K art e →\n                    ∃ rec,\n                      Langlands.IsLanglandsMap K art 2 rec ∧\n                        (∀ (x : Langlands.IrrSmooth (GL (Fin 2) K)) (hx : x ∉ Langlands.LocalGL2.scClasses K),\n                            rec x = ↑(e ⟨x, hx⟩)) ∧\n                          ∀ x ∈ Langlands.LocalGL2.scClasses K, rec x ∈ Langlands.LocalGL2.irrClasses K"
     },
     "Langlands.LocalGL2.exists_isLevel": {
       "kind": "theorem",
@@ -35594,6 +36698,17 @@
         "propext"
       ],
       "type": "∀ {F : Type u} [inst : Field F] [inst_1 : ValuativeRel F] [inst_2 : TopologicalSpace F]\n  [inst_3 : IsNonarchimedeanLocalField F] {ψ : AddChar F ℂ},\n  Langlands.LocalGL1.IsConductor ψ (-1) →\n    ∀ {n : ℕ},\n      1 ≤ n →\n        ∀ {a : F},\n          a ∈ Langlands.LocalGL1.ordBall F (-↑n) →\n            ∃ χ, Langlands.IsSmoothChar F χ ∧ ∀ u ∈ Langlands.LocalGL2.unitFilt F n, ↑(χ u) = ψ (a * (↑u - 1))"
+    },
+    "Langlands.LocalGL2.exists_isSupercuspidalEquiv_of_isPositiveLevelEquiv": {
+      "kind": "theorem",
+      "file": "Langlands/Local/LocalLanglandsGL2Dyadic.lean",
+      "line": 441,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u} [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K]\n  [inst_3 : IsNonarchimedeanLocalField K] (art : Kˣ ≃ₜ* Langlands.WeilGroup.Ab K),\n  Langlands.IsLocalArtinMap K art →\n    ∀\n      (ep :\n        { x // x ∈ Langlands.LocalGL2.scClasses K ∧ x ∉ Langlands.LocalGL2.levelZeroClasses K } ≃\n          { y // y ∈ Langlands.LocalGL2.irrClasses K ∧ y ∉ Langlands.LocalGL2.levelZeroParams K }),\n      Langlands.LocalGL2.IsPositiveLevelEquiv K art ep → ∃ es, Langlands.LocalGL2.IsSupercuspidalEquiv K art es"
     },
     "Langlands.LocalGL2.exists_isUnramifiedExt": {
       "kind": "theorem",
@@ -35715,6 +36830,17 @@
         "propext"
       ],
       "type": "∀ {v : Fin 2 → ℂ}, v ≠ 0 → ∃ P, (↑P).mulVec (Pi.single 0 1) = v"
+    },
+    "Langlands.LocalGL2.exists_mul_inv_normUnits_mem_unitFilt": {
+      "kind": "theorem",
+      "file": "Langlands/Local/LocalLanglandsGL2Dyadic.lean",
+      "line": 118,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u} [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K]\n  [inst_3 : IsNonarchimedeanLocalField K] {L : IntermediateField K (AlgebraicClosure K)}\n  [inst_4 : Algebra.IsQuadraticExtension K ↥L] [Algebra.IsSeparable K ↥L],\n  Langlands.LocalGL2.IsUnramifiedExt K ↥L →\n    ∀ {m : ℕ},\n      1 ≤ m →\n        ∀ {u : Kˣ},\n          u ∈ Langlands.LocalGL2.unitFilt K m →\n            ∃ b ∈ Langlands.LocalGL2.unitFilt (↥L) m,\n              u * ((Langlands.LocalGL2.normUnits K ↥L) b)⁻¹ ∈ Langlands.LocalGL2.unitFilt K (m + 1)"
     },
     "Langlands.LocalGL2.exists_mul_of_embGL_mem_fJOne": {
       "kind": "theorem",
@@ -38038,6 +39164,17 @@
       ],
       "type": "∀ {F : Type u} [inst : Field F] [inst_1 : ValuativeRel F] [inst_2 : TopologicalSpace F]\n  [inst_3 : IsNonarchimedeanLocalField F] {E : Type v} [inst_4 : Field E] [inst_5 : ValuativeRel E]\n  [inst_6 : TopologicalSpace E] [inst_7 : IsNonarchimedeanLocalField E] [inst_8 : Algebra F E]\n  [(ValuativeRel.valuation F).HasExtension (ValuativeRel.valuation E)] [Algebra.IsQuadraticExtension F E]\n  [Algebra.IsSeparable F E],\n  2 ≠ 0 →\n    ∀ {δ : E} {D : F},\n      δ ^ 2 = (algebraMap F E) D →\n        δ ∉ Set.range ⇑(algebraMap F E) →\n          ∀ {n : ℕ},\n            Langlands.LocalGL1.ord E δ = -↑n →\n              ∀ {t : F},\n                (algebraMap F E) t ∈ Langlands.LocalGL1.ordBall E (-↑n) →\n                  Langlands.LocalGL2.IsMinimalElt F n (((algebraMap F E) t + δ) / 2)"
     },
+    "Langlands.LocalGL2.isNSEquiv_nsEquiv": {
+      "kind": "theorem",
+      "file": "Langlands/Local/LocalLanglandsGL2Explicit.lean",
+      "line": 72,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u} [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K]\n  [inst_3 : IsNonarchimedeanLocalField K] (art : Kˣ ≃ₜ* Langlands.WeilGroup.Ab K)\n  (hart : Langlands.IsLocalArtinMap K art) (h : Langlands.LocalGL2.NonSupercuspidalInputs K),\n  Langlands.LocalGL2.IsNSEquiv K art (Langlands.LocalGL2.nsEquiv art hart h)"
+    },
     "Langlands.LocalGL2.isOpen_jGroup": {
       "kind": "theorem",
       "file": "Langlands/Local/CuspidalTypes.lean",
@@ -39114,6 +40251,17 @@
       ],
       "type": "∀ {F : Type u} [inst : Field F] [inst_1 : ValuativeRel F] [inst_2 : TopologicalSpace F]\n  [inst_3 : IsNonarchimedeanLocalField F] (m : ℕ),\n  Langlands.LocalGL2.levelGroup F (2 * m + 1) =\n    Langlands.LocalGL2.unitsFilt F Langlands.LocalGL2.ChainOrder.iwahori (2 * m + 2)"
     },
+    "Langlands.LocalGL2.levelZeroClasses": {
+      "kind": "def",
+      "file": "Langlands/Local/LocalLanglandsGL2Dyadic.lean",
+      "line": 369,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(K : Type u) →\n  [inst : Field K] →\n    [inst_1 : ValuativeRel K] →\n      [inst_2 : TopologicalSpace K] → [IsNonarchimedeanLocalField K] → Set (Langlands.IrrSmooth (GL (Fin 2) K))"
+    },
     "Langlands.LocalGL2.levelZeroCusp": {
       "kind": "def",
       "file": "Langlands/Local/LevelZeroPairs.lean",
@@ -39322,6 +40470,17 @@
       ],
       "type": "∀ {K : Type u} [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K]\n  [inst_3 : IsNonarchimedeanLocalField K] {L : IntermediateField K (AlgebraicClosure K)}\n  [inst_4 : Algebra.IsQuadraticExtension K ↥L] [inst_5 : Algebra.IsSeparable K ↥L]\n  [inst_6 : Fintype (IsLocalRing.ResidueField ↥(ValuativeRel.valuation K).integer)]\n  [inst_7 : DecidableEq (IsLocalRing.ResidueField ↥(ValuativeRel.valuation K).integer)]\n  [inst_8 : Fintype (IsLocalRing.ResidueField ↥(ValuativeRel.valuation ↥L).integer)]\n  [inst_9 : DecidableEq (IsLocalRing.ResidueField ↥(ValuativeRel.valuation ↥L).integer)]\n  [inst_10 :\n    Fact\n      (Module.finrank (IsLocalRing.ResidueField ↥(ValuativeRel.valuation K).integer)\n          (IsLocalRing.ResidueField ↥(ValuativeRel.valuation ↥L).integer) =\n        2)]\n  {ξ : (↥L)ˣ →* ℂˣ} {φ : Kˣ →* ℂˣ} (hu : Langlands.LocalGL2.IsUnramifiedExt K ↥L)\n  (h : Langlands.LocalGL2.IsLevelZeroMinimal ξ) (hφ : Langlands.LocalGL2.unitFilt K 1 ≤ φ.ker)\n  (hφo : IsOpen ↑(Langlands.detChar K 2 φ).ker),\n  (Langlands.LocalGL2.levelZeroPairRep hu ⋯).Iso\n    ((Langlands.LocalGL2.levelZeroPairRep hu h).twist (Langlands.detChar K 2 φ) hφo)"
     },
+    "Langlands.LocalGL2.levelZeroParams": {
+      "kind": "def",
+      "file": "Langlands/Local/LocalLanglandsGL2Dyadic.lean",
+      "line": 374,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(K : Type u) →\n  [inst : Field K] →\n    [inst_1 : ValuativeRel K] →\n      [inst_2 : TopologicalSpace K] → [inst_3 : IsNonarchimedeanLocalField K] → Set (Langlands.WDIso K 2)"
+    },
     "Langlands.LocalGL2.levelZeroRep": {
       "kind": "def",
       "file": "Langlands/Local/LevelZeroInflation.lean",
@@ -39487,6 +40646,17 @@
       ],
       "type": "∀ {K : Type u} [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K]\n  [inst_3 : IsNonarchimedeanLocalField K] {L : IntermediateField K (AlgebraicClosure K)}\n  [inst_4 : Algebra.IsQuadraticExtension K ↥L] [inst_5 : Algebra.IsSeparable K ↥L]\n  (hu : Langlands.LocalGL2.IsUnramifiedExt K ↥L) {ξ : (↥L)ˣ →* ℂˣ} (h : Langlands.LocalGL2.IsLevelZeroMinimal ξ)\n  {φ : Kˣ →* ℂˣ} (hφ : Langlands.LocalGL2.unitFilt K 1 ≤ φ.ker) (hφo : IsOpen ↑(Langlands.detChar K 2 φ).ker),\n  (Langlands.LocalGL2.levelZeroSC hu ⋯).Iso ((Langlands.LocalGL2.levelZeroSC hu h).twist (Langlands.detChar K 2 φ) hφo)"
     },
+    "Langlands.LocalGL2.levelZeroSetoid": {
+      "kind": "def",
+      "file": "Langlands/Local/LocalLanglandsGL2Dyadic.lean",
+      "line": 379,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(K : Type u) →\n  [inst : Field K] →\n    [inst_1 : ValuativeRel K] →\n      [inst_2 : TopologicalSpace K] → [inst_3 : IsNonarchimedeanLocalField K] → Setoid { P // P.IsLevelZero }"
+    },
     "Langlands.LocalGL2.levelZeroTwistRep": {
       "kind": "def",
       "file": "Langlands/Local/LevelZeroUncovered.lean",
@@ -39530,6 +40700,17 @@
         "propext"
       ],
       "type": "∀ {K : Type u} [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K]\n  [inst_3 : IsNonarchimedeanLocalField K] {L : IntermediateField K (AlgebraicClosure K)}\n  [inst_4 : Algebra.IsQuadraticExtension K ↥L] [inst_5 : Algebra.IsSeparable K ↥L]\n  (hu : Langlands.LocalGL2.IsUnramifiedExt K ↥L) (ξ : (↥L)ˣ →* ℂˣ),\n  2 ≠ 0 →\n    ∀ {χ χ' : Kˣ →* ℂˣ} (hχ : Langlands.IsSmoothChar K χ) (hχ' : Langlands.IsSmoothChar K χ')\n      (h : Langlands.LocalGL2.IsLevelZeroMinimal (Langlands.LocalGL2.twistChar K (↥L) ξ χ))\n      (h' : Langlands.LocalGL2.IsLevelZeroMinimal (Langlands.LocalGL2.twistChar K (↥L) ξ χ')),\n      (Langlands.LocalGL2.levelZeroTwistRep hu ξ hχ' h').Iso (Langlands.LocalGL2.levelZeroTwistRep hu ξ hχ h)"
+    },
+    "Langlands.LocalGL2.levelZeroTwistRep_iso'": {
+      "kind": "theorem",
+      "file": "Langlands/Local/LocalLanglandsGL2Dyadic.lean",
+      "line": 224,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u} [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K]\n  [inst_3 : IsNonarchimedeanLocalField K] {L : IntermediateField K (AlgebraicClosure K)}\n  [inst_4 : Algebra.IsQuadraticExtension K ↥L] [inst_5 : Algebra.IsSeparable K ↥L]\n  (hu : Langlands.LocalGL2.IsUnramifiedExt K ↥L) (ξ : (↥L)ˣ →* ℂˣ) {χ χ' : Kˣ →* ℂˣ} (hχ : Langlands.IsSmoothChar K χ)\n  (hχ' : Langlands.IsSmoothChar K χ')\n  (h : Langlands.LocalGL2.IsLevelZeroMinimal (Langlands.LocalGL2.twistChar K (↥L) ξ χ))\n  (h' : Langlands.LocalGL2.IsLevelZeroMinimal (Langlands.LocalGL2.twistChar K (↥L) ξ χ')),\n  (Langlands.LocalGL2.levelZeroTwistRep hu ξ hχ' h').Iso (Langlands.LocalGL2.levelZeroTwistRep hu ξ hχ h)"
     },
     "Langlands.LocalGL2.levelZeroTwistRep_props": {
       "kind": "theorem",
@@ -40154,6 +41335,17 @@
         "propext"
       ],
       "type": "∀ {F : Type u} [inst : Field F] [inst_1 : ValuativeRel F] [inst_2 : TopologicalSpace F]\n  [inst_3 : IsNonarchimedeanLocalField F] (A : Langlands.LocalGL2.ChainOrder) (x : ↥(Langlands.LocalGL2.order F A)),\n  x ∈ ⊥.jacobson ↔ ↑x ∈ Langlands.LocalGL2.radPow F A 1"
+    },
+    "Langlands.LocalGL2.mem_levelZeroClasses_of_isTwist": {
+      "kind": "theorem",
+      "file": "Langlands/Local/LocalLanglandsGL2Dyadic.lean",
+      "line": 385,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u} [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K]\n  [inst_3 : IsNonarchimedeanLocalField K] {x y : Langlands.IrrSmooth (GL (Fin 2) K)} {χ : Kˣ →* ℂˣ}\n  (hχ : Langlands.IsSmoothChar K χ),\n  y.IsTwist x (Langlands.detChar K 2 χ) ⋯ →\n    y ∈ Langlands.LocalGL2.levelZeroClasses K → x ∈ Langlands.LocalGL2.levelZeroClasses K"
     },
     "Langlands.LocalGL2.mem_lineStab_iff": {
       "kind": "theorem",
@@ -46562,6 +47754,17 @@
       ],
       "type": "∀ {F : Type u} [inst : Field F] [inst_1 : ValuativeRel F] [inst_2 : TopologicalSpace F]\n  [inst_3 : IsNonarchimedeanLocalField F] {L : IntermediateField F (AlgebraicClosure F)}\n  [inst_4 : Algebra.IsQuadraticExtension F ↥L] [inst_5 : Algebra.IsSeparable F ↥L]\n  {artF : Fˣ ≃ₜ* Langlands.WeilGroup.Ab F},\n  Langlands.IsLocalArtinMap F artF →\n    ∀ (a : Fˣ), (Langlands.LocalGL2.quadChar L artF) a = 1 ↔ a ∈ Langlands.normGroup F ↥L"
     },
+    "Langlands.LocalGL2.quadChar_eq_rectUnr_sq": {
+      "kind": "theorem",
+      "file": "Langlands/Local/LocalLanglandsGL2Dyadic.lean",
+      "line": 193,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u} [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K]\n  [inst_3 : IsNonarchimedeanLocalField K] {L : IntermediateField K (AlgebraicClosure K)}\n  [inst_4 : Algebra.IsQuadraticExtension K ↥L] [inst_5 : Algebra.IsSeparable K ↥L],\n  Langlands.LocalGL2.IsUnramifiedExt K ↥L →\n    ∀ {art : Kˣ ≃ₜ* Langlands.WeilGroup.Ab K},\n      Langlands.IsLocalArtinMap K art →\n        ∀ (a : Kˣ), (Langlands.LocalGL2.quadChar L art) a = (Langlands.LocalGL2.rectUnr K) a ^ 2"
+    },
     "Langlands.LocalGL2.quadChar_eq_signChar": {
       "kind": "theorem",
       "file": "Langlands/Local/TameGalois.lean",
@@ -47073,6 +48276,16 @@
         "propext"
       ],
       "type": "(F : Type u) →\n  [inst : Field F] →\n    [inst_1 : ValuativeRel F] → [inst_2 : TopologicalSpace F] → [IsNonarchimedeanLocalField F] → Fˣ →* ℂˣ"
+    },
+    "Langlands.LocalGL2.rectUnr.congr_simp": {
+      "kind": "theorem",
+      "file": "Langlands/Local/LocalLanglandsGL2Dyadic.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ (F : Type u) [inst : Field F] [inst_1 : ValuativeRel F] [inst_2 : TopologicalSpace F]\n  [inst_3 : IsNonarchimedeanLocalField F], Langlands.LocalGL2.rectUnr F = Langlands.LocalGL2.rectUnr F"
     },
     "Langlands.LocalGL2.rectUnr_apply": {
       "kind": "theorem",
@@ -47640,6 +48853,16 @@
       ],
       "type": "{F : Type u_1} →\n  [inst : Field F] →\n    [inst_1 : ValuativeRel F] →\n      [inst_2 : TopologicalSpace F] →\n        [inst_3 : IsNonarchimedeanLocalField F] →\n          {E : Type u_2} →\n            [inst_4 : Field E] →\n              [inst_5 : ValuativeRel E] →\n                [inst_6 : TopologicalSpace E] →\n                  [inst_7 : IsNonarchimedeanLocalField E] →\n                    [inst_8 : Algebra F E] →\n                      [FiniteDimensional F E] →\n                        [inst_10 : Algebra.IsSeparable F E] →\n                          [inst_11 : (ValuativeRel.valuation F).HasExtension (ValuativeRel.valuation E)] →\n                            Gal(E/F) →\n                              Gal(IsLocalRing.ResidueField\n                                  ↥(ValuativeRel.valuation\n                                        E).integer/IsLocalRing.ResidueField ↥(ValuativeRel.valuation F).integer)"
     },
+    "Langlands.LocalGL2.residueAlgEquiv.congr_simp": {
+      "kind": "theorem",
+      "file": "Langlands/Local/LocalLanglandsGL2Dyadic.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u_1} [inst : Field F] [inst_1 : ValuativeRel F] [inst_2 : TopologicalSpace F]\n  [inst_3 : IsNonarchimedeanLocalField F] {E : Type u_2} [inst_4 : Field E] [inst_5 : ValuativeRel E]\n  [inst_6 : TopologicalSpace E] [inst_7 : IsNonarchimedeanLocalField E] [inst_8 : Algebra F E]\n  [inst_9 : FiniteDimensional F E] [inst_10 : Algebra.IsSeparable F E]\n  [inst_11 : (ValuativeRel.valuation F).HasExtension (ValuativeRel.valuation E)] (j j_1 : Gal(E/F)),\n  j = j_1 → Langlands.LocalGL2.residueAlgEquiv j = Langlands.LocalGL2.residueAlgEquiv j_1"
+    },
     "Langlands.LocalGL2.residueAlgEquiv_galConj": {
       "kind": "theorem",
       "file": "Langlands/Local/LevelZeroTwist.lean",
@@ -47650,6 +48873,17 @@
         "propext"
       ],
       "type": "∀ {F : Type u_1} [inst : Field F] [inst_1 : ValuativeRel F] [inst_2 : TopologicalSpace F]\n  [inst_3 : IsNonarchimedeanLocalField F] {E : Type u_2} [inst_4 : Field E] [inst_5 : ValuativeRel E]\n  [inst_6 : TopologicalSpace E] [inst_7 : IsNonarchimedeanLocalField E] [inst_8 : Algebra F E]\n  [inst_9 : Algebra.IsQuadraticExtension F E] [inst_10 : Algebra.IsSeparable F E]\n  [inst_11 : (ValuativeRel.valuation F).HasExtension (ValuativeRel.valuation E)]\n  [inst_12 : Fintype (IsLocalRing.ResidueField ↥(ValuativeRel.valuation F).integer)],\n  Module.finrank (IsLocalRing.ResidueField ↥(ValuativeRel.valuation F).integer)\n        (IsLocalRing.ResidueField ↥(ValuativeRel.valuation E).integer) =\n      2 →\n    Langlands.LocalGL2.residueAlgEquiv (Langlands.LocalGL2.galConj F E) =\n      FiniteField.frobeniusAlgEquivOfAlgebraic (IsLocalRing.ResidueField ↥(ValuativeRel.valuation F).integer)\n        (IsLocalRing.ResidueField ↥(ValuativeRel.valuation E).integer)"
+    },
+    "Langlands.LocalGL2.residueAlgEquiv_galConj_ne_one": {
+      "kind": "theorem",
+      "file": "Langlands/Local/LocalLanglandsGL2Dyadic.lean",
+      "line": 66,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u} [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K]\n  [inst_3 : IsNonarchimedeanLocalField K] {L : IntermediateField K (AlgebraicClosure K)}\n  [inst_4 : Algebra.IsQuadraticExtension K ↥L] [inst_5 : Algebra.IsSeparable K ↥L],\n  Langlands.LocalGL2.IsUnramifiedExt K ↥L → Langlands.LocalGL2.residueAlgEquiv (Langlands.LocalGL2.galConj K ↥L) ≠ 1"
     },
     "Langlands.LocalGL2.residueAlgEquiv_residue": {
       "kind": "theorem",
@@ -49736,6 +50970,17 @@
       ],
       "type": "∀ {K : Type u} [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K]\n  [inst_3 : IsNonarchimedeanLocalField K] {L : IntermediateField K (AlgebraicClosure K)}\n  [inst_4 : Algebra.IsQuadraticExtension K ↥L] [Algebra.IsSeparable K ↥L] {ξ : (↥L)ˣ →* ℂˣ} {φ : Kˣ →* ℂˣ},\n  Langlands.LocalGL2.IsUnramifiedExt K ↥L →\n    Langlands.LocalGL2.unitFilt (↥L) 1 ≤ ξ.ker →\n      Langlands.LocalGL2.unitFilt K 1 ≤ φ.ker →\n        Langlands.LocalGL2.unitFilt (↥L) 1 ≤ (Langlands.LocalGL2.twistChar K (↥L) ξ φ).ker"
     },
+    "Langlands.LocalGL2.trivial_unitFilt_one_of_comp_normUnits": {
+      "kind": "theorem",
+      "file": "Langlands/Local/LocalLanglandsGL2Dyadic.lean",
+      "line": 173,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u} [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K]\n  [inst_3 : IsNonarchimedeanLocalField K] {L : IntermediateField K (AlgebraicClosure K)}\n  [inst_4 : Algebra.IsQuadraticExtension K ↥L] [Algebra.IsSeparable K ↥L],\n  Langlands.LocalGL2.IsUnramifiedExt K ↥L →\n    ∀ {φ : Kˣ →* ℂˣ},\n      Langlands.IsSmoothChar K φ →\n        (∀ x ∈ Langlands.LocalGL2.unitFilt (↥L) 1, φ ((Langlands.LocalGL2.normUnits K ↥L) x) = 1) →\n          Langlands.LocalGL2.unitFilt K 1 ≤ φ.ker"
+    },
     "Langlands.LocalGL2.twistChar": {
       "kind": "def",
       "file": "Langlands/Local/AdmissiblePairs.lean",
@@ -49834,6 +51079,17 @@
         "propext"
       ],
       "type": "∀ {F : Type u} [inst : Field F] {E : Type v} [inst_1 : Field E] [inst_2 : Algebra F E] (ξ : Eˣ →* ℂˣ),\n  Langlands.LocalGL2.twistChar F E ξ 1 = ξ"
+    },
+    "Langlands.LocalGL2.twistChar_rectUnr_comp_algebraMap": {
+      "kind": "theorem",
+      "file": "Langlands/Local/LocalLanglandsGL2Dyadic.lean",
+      "line": 206,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u} [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K]\n  [inst_3 : IsNonarchimedeanLocalField K] {L : IntermediateField K (AlgebraicClosure K)}\n  [inst_4 : Algebra.IsQuadraticExtension K ↥L] [inst_5 : Algebra.IsSeparable K ↥L],\n  Langlands.LocalGL2.IsUnramifiedExt K ↥L →\n    ∀ {art : Kˣ ≃ₜ* Langlands.WeilGroup.Ab K},\n      Langlands.IsLocalArtinMap K art →\n        ∀ (ξ : (↥L)ˣ →* ℂˣ),\n          (Langlands.LocalGL2.twistChar K (↥L) ξ (Langlands.LocalGL2.rectUnr K)).comp (Units.map ↑(algebraMap K ↥L)) =\n            Langlands.LocalGL2.quadChar L art * ξ.comp (Units.map ↑(algebraMap K ↥L))"
     },
     "Langlands.LocalGL2.twistChar_twistChar": {
       "kind": "theorem",
@@ -51679,6 +52935,39 @@
       ],
       "type": "Prop"
     },
+    "Langlands.LocalLanglandsGL2Dyadic": {
+      "kind": "def",
+      "file": "Langlands/Local/LocalLanglandsGL2Explicit.lean",
+      "line": 282,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "Prop"
+    },
+    "Langlands.LocalLanglandsGL2DyadicPositiveLevel": {
+      "kind": "def",
+      "file": "Langlands/Local/LocalLanglandsGL2Dyadic.lean",
+      "line": 683,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "Prop"
+    },
+    "Langlands.LocalLanglandsGL2DyadicSupercuspidal": {
+      "kind": "def",
+      "file": "Langlands/Local/LocalLanglandsGL2Dyadic.lean",
+      "line": 676,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "Prop"
+    },
     "Langlands.LocalLanglandsGL2Odd": {
       "kind": "def",
       "file": "Langlands/Statements/LocalLanglandsGL2Odd.lean",
@@ -51766,6 +53055,17 @@
         "propext"
       ],
       "type": "ℕ → Prop"
+    },
+    "Langlands.LocalQuaternionSplitting": {
+      "kind": "def",
+      "file": "Langlands/Local/QuaternionEmbedding.lean",
+      "line": 208,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "Prop"
     },
     "Langlands.LocalReciprocityGL1": {
       "kind": "def",
@@ -61116,6 +62416,627 @@
       ],
       "type": "Prop"
     },
+    "Langlands.ProjectiveLift.Intw": {
+      "kind": "def",
+      "file": "Langlands/Local/ProjectiveLift.lean",
+      "line": 73,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{H : Type u_1} →\n  {G : Type u_2} →\n    {V : Type u_3} →\n      [inst : Group H] →\n        [inst_1 : Group G] →\n          [inst_2 : AddCommGroup V] →\n            [inst_3 : Module ℂ V] → Representation ℂ H V → (G →* MulAut H) → G → (Module.End ℂ V)ˣ → Prop"
+    },
+    "Langlands.ProjectiveLift.Intw.inv": {
+      "kind": "theorem",
+      "file": "Langlands/Local/ProjectiveLift.lean",
+      "line": 85,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {H : Type u_1} {G : Type u_2} {V : Type u_3} [inst : Group H] [inst_1 : Group G] [inst_2 : AddCommGroup V]\n  [inst_3 : Module ℂ V] {ρ : Representation ℂ H V} {act : G →* MulAut H} {g : G} {T : (Module.End ℂ V)ˣ},\n  Langlands.ProjectiveLift.Intw ρ act g T → Langlands.ProjectiveLift.Intw ρ act g⁻¹ T⁻¹"
+    },
+    "Langlands.ProjectiveLift.Intw.mul": {
+      "kind": "theorem",
+      "file": "Langlands/Local/ProjectiveLift.lean",
+      "line": 79,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {H : Type u_1} {G : Type u_2} {V : Type u_3} [inst : Group H] [inst_1 : Group G] [inst_2 : AddCommGroup V]\n  [inst_3 : Module ℂ V] {ρ : Representation ℂ H V} {act : G →* MulAut H} {g g' : G} {T T' : (Module.End ℂ V)ˣ},\n  Langlands.ProjectiveLift.Intw ρ act g T →\n    Langlands.ProjectiveLift.Intw ρ act g' T' → Langlands.ProjectiveLift.Intw ρ act (g * g') (T * T')"
+    },
+    "Langlands.ProjectiveLift.Intw.scal": {
+      "kind": "theorem",
+      "file": "Langlands/Local/ProjectiveLift.lean",
+      "line": 96,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {H : Type u_1} {G : Type u_2} {V : Type u_3} [inst : Group H] [inst_1 : Group G] [inst_2 : AddCommGroup V]\n  [inst_3 : Module ℂ V] {ρ : Representation ℂ H V} {act : G →* MulAut H} {g : G} {T : (Module.End ℂ V)ˣ},\n  Langlands.ProjectiveLift.Intw ρ act g T →\n    ∀ (c : ℂˣ), Langlands.ProjectiveLift.Intw ρ act g (Langlands.ProjectiveLift.scal c * T)"
+    },
+    "Langlands.ProjectiveLift.coe_scal": {
+      "kind": "theorem",
+      "file": "Langlands/Local/ProjectiveLift.lean",
+      "line": 55,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {V : Type u_3} [inst : AddCommGroup V] [inst_1 : Module ℂ V] (c : ℂˣ), ↑(Langlands.ProjectiveLift.scal c) = ↑c • 1"
+    },
+    "Langlands.ProjectiveLift.commute_of_fst_eq_one": {
+      "kind": "theorem",
+      "file": "Langlands/Local/ProjectiveLift.lean",
+      "line": 204,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {H : Type u_1} {G : Type u_2} {V : Type u_3} [inst : Group H] [inst_1 : Group G] [inst_2 : AddCommGroup V]\n  [inst_3 : Module ℂ V] {ρ : Representation ℂ H V} {act : G →* MulAut H} [FiniteDimensional ℂ V],\n  ρ.IsIrreducible → ∀ (x y : ↥(Langlands.ProjectiveLift.hatG ρ act)), (↑x).1 = 1 → Commute y x"
+    },
+    "Langlands.ProjectiveLift.det_scal": {
+      "kind": "theorem",
+      "file": "Langlands/Local/ProjectiveLift.lean",
+      "line": 138,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {V : Type u_3} [inst : AddCommGroup V] [inst_1 : Module ℂ V] (c : ℂˣ),\n  LinearMap.det ↑(Langlands.ProjectiveLift.scal c) = ↑c ^ Module.finrank ℂ V"
+    },
+    "Langlands.ProjectiveLift.exists_rep": {
+      "kind": "theorem",
+      "file": "Langlands/Local/ProjectiveLift.lean",
+      "line": 311,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {H : Type u_1} {G : Type u_2} {V : Type u_3} [inst : Group H] [inst_1 : Group G] [inst_2 : AddCommGroup V]\n  [inst_3 : Module ℂ V] {ρ : Representation ℂ H V} {act : G →* MulAut H} [FiniteDimensional ℂ V] {P : Subgroup G}\n  {τ : ↥P →* Module.End ℂ V},\n  ρ.IsIrreducible →\n    (∀ (g : ↥P) (h : H), τ g * ρ h = ρ ((act ↑g) h) * τ g) →\n      (∀ (g : G), ∃ T, Langlands.ProjectiveLift.Intw ρ act g T) →\n        ∀ [P.FiniteIndex],\n          P.index.Coprime (Module.finrank ℂ V) → ∃ ω, ∀ (g : G) (h : H), ω g * ρ h = ρ ((act g) h) * ω g"
+    },
+    "Langlands.ProjectiveLift.exists_root": {
+      "kind": "theorem",
+      "file": "Langlands/Local/ProjectiveLift.lean",
+      "line": 193,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {H : Type u_1} {G : Type u_2} {V : Type u_3} [inst : Group H] [inst_1 : Group G] [inst_2 : AddCommGroup V]\n  [inst_3 : Module ℂ V] {ρ : Representation ℂ H V} {act : G →* MulAut H} [FiniteDimensional ℂ V],\n  ρ.IsIrreducible →\n    ∀ {x : G × (Module.End ℂ V)ˣ},\n      x ∈ Langlands.ProjectiveLift.hatG ρ act →\n        x.1 = 1 → ∃ ζ, x.2 = Langlands.ProjectiveLift.scal ζ ∧ ζ ^ Module.finrank ℂ V = 1"
+    },
+    "Langlands.ProjectiveLift.exists_scalar": {
+      "kind": "theorem",
+      "file": "Langlands/Local/ProjectiveLift.lean",
+      "line": 109,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {H : Type u_1} {V : Type u_3} [inst : Group H] [inst_1 : AddCommGroup V] [inst_2 : Module ℂ V]\n  {ρ : Representation ℂ H V} [FiniteDimensional ℂ V],\n  ρ.IsIrreducible →\n    ∀ {T : (Module.End ℂ V)ˣ}, (∀ (h : H), ↑T * ρ h = ρ h * ↑T) → ∃ c, T = Langlands.ProjectiveLift.scal c"
+    },
+    "Langlands.ProjectiveLift.hatG": {
+      "kind": "def",
+      "file": "Langlands/Local/ProjectiveLift.lean",
+      "line": 144,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{H : Type u_1} →\n  {G : Type u_2} →\n    {V : Type u_3} →\n      [inst : Group H] →\n        [inst_1 : Group G] →\n          [inst_2 : AddCommGroup V] →\n            [inst_3 : Module ℂ V] → Representation ℂ H V → (G →* MulAut H) → Subgroup (G × (Module.End ℂ V)ˣ)"
+    },
+    "Langlands.ProjectiveLift.hatP": {
+      "kind": "def",
+      "file": "Langlands/Local/ProjectiveLift.lean",
+      "line": 220,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{H : Type u_1} →\n  {G : Type u_2} →\n    {V : Type u_3} →\n      [inst : Group H] →\n        [inst_1 : Group G] →\n          [inst_2 : AddCommGroup V] →\n            [inst_3 : Module ℂ V] →\n              {ρ : Representation ℂ H V} →\n                {act : G →* MulAut H} → Subgroup G → Subgroup ↥(Langlands.ProjectiveLift.hatG ρ act)"
+    },
+    "Langlands.ProjectiveLift.index_hatP": {
+      "kind": "theorem",
+      "file": "Langlands/Local/ProjectiveLift.lean",
+      "line": 275,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {H : Type u_1} {G : Type u_2} {V : Type u_3} [inst : Group H] [inst_1 : Group G] [inst_2 : AddCommGroup V]\n  [inst_3 : Module ℂ V] {ρ : Representation ℂ H V} {act : G →* MulAut H} {P : Subgroup G},\n  Function.Surjective ⇑(Langlands.ProjectiveLift.proj ρ act) → (Langlands.ProjectiveLift.hatP P).index = P.index"
+    },
+    "Langlands.ProjectiveLift.intw_div": {
+      "kind": "theorem",
+      "file": "Langlands/Local/ProjectiveLift.lean",
+      "line": 224,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {H : Type u_1} {G : Type u_2} {V : Type u_3} [inst : Group H] [inst_1 : Group G] [inst_2 : AddCommGroup V]\n  [inst_3 : Module ℂ V] {ρ : Representation ℂ H V} {act : G →* MulAut H} {P : Subgroup G} {τ : ↥P →* Module.End ℂ V},\n  (∀ (g : ↥P) (h : H), τ g * ρ h = ρ ((act ↑g) h) * τ g) →\n    ∀ (y : ↥(Langlands.ProjectiveLift.hatP P)),\n      Langlands.ProjectiveLift.Intw ρ act 1 ((↑↑y).2 * (τ.toHomUnits ⟨(↑↑y).1, ⋯⟩)⁻¹)"
+    },
+    "Langlands.ProjectiveLift.intw_one_iff": {
+      "kind": "theorem",
+      "file": "Langlands/Local/ProjectiveLift.lean",
+      "line": 102,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {H : Type u_1} {G : Type u_2} {V : Type u_3} [inst : Group H] [inst_1 : Group G] [inst_2 : AddCommGroup V]\n  [inst_3 : Module ℂ V] {ρ : Representation ℂ H V} {act : G →* MulAut H} {T : (Module.End ℂ V)ˣ},\n  Langlands.ProjectiveLift.Intw ρ act 1 T ↔ ∀ (h : H), ↑T * ρ h = ρ h * ↑T"
+    },
+    "Langlands.ProjectiveLift.nontrivial_of_irreducible": {
+      "kind": "theorem",
+      "file": "Langlands/Local/ProjectiveLift.lean",
+      "line": 166,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {H : Type u_1} {V : Type u_3} [inst : Group H] [inst_1 : AddCommGroup V] [inst_2 : Module ℂ V]\n  {ρ : Representation ℂ H V}, ρ.IsIrreducible → Nontrivial V"
+    },
+    "Langlands.ProjectiveLift.phi": {
+      "kind": "def",
+      "file": "Langlands/Local/ProjectiveLift.lean",
+      "line": 247,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{H : Type u_1} →\n  {G : Type u_2} →\n    {V : Type u_3} →\n      [inst : Group H] →\n        [inst_1 : Group G] →\n          [inst_2 : AddCommGroup V] →\n            [inst_3 : Module ℂ V] →\n              {ρ : Representation ℂ H V} →\n                {act : G →* MulAut H} →\n                  [FiniteDimensional ℂ V] →\n                    {P : Subgroup G} →\n                      {τ : ↥P →* Module.End ℂ V} →\n                        ρ.IsIrreducible →\n                          (∀ (g : ↥P) (h : H), τ g * ρ h = ρ ((act ↑g) h) * τ g) →\n                            ↥(Langlands.ProjectiveLift.hatP P) →* ℂˣ"
+    },
+    "Langlands.ProjectiveLift.phiFun": {
+      "kind": "def",
+      "file": "Langlands/Local/ProjectiveLift.lean",
+      "line": 237,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{H : Type u_1} →\n  {G : Type u_2} →\n    {V : Type u_3} →\n      [inst : Group H] →\n        [inst_1 : Group G] →\n          [inst_2 : AddCommGroup V] →\n            [inst_3 : Module ℂ V] →\n              {ρ : Representation ℂ H V} →\n                {act : G →* MulAut H} →\n                  [FiniteDimensional ℂ V] →\n                    {P : Subgroup G} →\n                      {τ : ↥P →* Module.End ℂ V} →\n                        ρ.IsIrreducible →\n                          (∀ (g : ↥P) (h : H), τ g * ρ h = ρ ((act ↑g) h) * τ g) →\n                            ↥(Langlands.ProjectiveLift.hatP P) → ℂˣ"
+    },
+    "Langlands.ProjectiveLift.proj": {
+      "kind": "def",
+      "file": "Langlands/Local/ProjectiveLift.lean",
+      "line": 158,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{H : Type u_1} →\n  {G : Type u_2} →\n    {V : Type u_3} →\n      [inst : Group H] →\n        [inst_1 : Group G] →\n          [inst_2 : AddCommGroup V] →\n            [inst_3 : Module ℂ V] →\n              (ρ : Representation ℂ H V) → (act : G →* MulAut H) → ↥(Langlands.ProjectiveLift.hatG ρ act) →* G"
+    },
+    "Langlands.ProjectiveLift.proj_apply": {
+      "kind": "theorem",
+      "file": "Langlands/Local/ProjectiveLift.lean",
+      "line": 162,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {H : Type u_1} {G : Type u_2} {V : Type u_3} [inst : Group H] [inst_1 : Group G] [inst_2 : AddCommGroup V]\n  [inst_3 : Module ℂ V] {ρ : Representation ℂ H V} {act : G →* MulAut H} (x : ↥(Langlands.ProjectiveLift.hatG ρ act)),\n  (Langlands.ProjectiveLift.proj ρ act) x = (↑x).1"
+    },
+    "Langlands.ProjectiveLift.proj_surjective": {
+      "kind": "theorem",
+      "file": "Langlands/Local/ProjectiveLift.lean",
+      "line": 173,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {H : Type u_1} {G : Type u_2} {V : Type u_3} [inst : Group H] [inst_1 : Group G] [inst_2 : AddCommGroup V]\n  [inst_3 : Module ℂ V] {ρ : Representation ℂ H V} {act : G →* MulAut H} [FiniteDimensional ℂ V],\n  ρ.IsIrreducible →\n    (∀ (g : G), ∃ T, Langlands.ProjectiveLift.Intw ρ act g T) →\n      Function.Surjective ⇑(Langlands.ProjectiveLift.proj ρ act)"
+    },
+    "Langlands.ProjectiveLift.scal": {
+      "kind": "def",
+      "file": "Langlands/Local/ProjectiveLift.lean",
+      "line": 51,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{V : Type u_3} → [inst : AddCommGroup V] → [inst_1 : Module ℂ V] → ℂˣ →* (Module.End ℂ V)ˣ"
+    },
+    "Langlands.ProjectiveLift.scal_comm": {
+      "kind": "theorem",
+      "file": "Langlands/Local/ProjectiveLift.lean",
+      "line": 59,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {V : Type u_3} [inst : AddCommGroup V] [inst_1 : Module ℂ V] (c : ℂˣ) (T : Module.End ℂ V),\n  ↑(Langlands.ProjectiveLift.scal c) * T = T * ↑(Langlands.ProjectiveLift.scal c)"
+    },
+    "Langlands.ProjectiveLift.scal_comm_units": {
+      "kind": "theorem",
+      "file": "Langlands/Local/ProjectiveLift.lean",
+      "line": 133,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {V : Type u_3} [inst : AddCommGroup V] [inst_1 : Module ℂ V] (c : ℂˣ) (T : (Module.End ℂ V)ˣ),\n  Langlands.ProjectiveLift.scal c * T = T * Langlands.ProjectiveLift.scal c"
+    },
+    "Langlands.ProjectiveLift.scal_injective": {
+      "kind": "theorem",
+      "file": "Langlands/Local/ProjectiveLift.lean",
+      "line": 64,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {V : Type u_3} [inst : AddCommGroup V] [inst_1 : Module ℂ V] [Nontrivial V],\n  Function.Injective ⇑Langlands.ProjectiveLift.scal"
+    },
+    "Langlands.ProjectiveLift.scal_phiFun": {
+      "kind": "theorem",
+      "file": "Langlands/Local/ProjectiveLift.lean",
+      "line": 241,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {H : Type u_1} {G : Type u_2} {V : Type u_3} [inst : Group H] [inst_1 : Group G] [inst_2 : AddCommGroup V]\n  [inst_3 : Module ℂ V] {ρ : Representation ℂ H V} {act : G →* MulAut H} [inst_4 : FiniteDimensional ℂ V]\n  {P : Subgroup G} {τ : ↥P →* Module.End ℂ V} (hρ : ρ.IsIrreducible)\n  (hτ : ∀ (g : ↥P) (h : H), τ g * ρ h = ρ ((act ↑g) h) * τ g) (y : ↥(Langlands.ProjectiveLift.hatP P)),\n  Langlands.ProjectiveLift.scal (Langlands.ProjectiveLift.phiFun hρ hτ y) = (↑↑y).2 * (τ.toHomUnits ⟨(↑↑y).1, ⋯⟩)⁻¹"
+    },
+    "Langlands.ProjectiveLift.scal_phi_of_fst_eq_one": {
+      "kind": "theorem",
+      "file": "Langlands/Local/ProjectiveLift.lean",
+      "line": 265,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {H : Type u_1} {G : Type u_2} {V : Type u_3} [inst : Group H] [inst_1 : Group G] [inst_2 : AddCommGroup V]\n  [inst_3 : Module ℂ V] {ρ : Representation ℂ H V} {act : G →* MulAut H} [inst_4 : FiniteDimensional ℂ V]\n  {P : Subgroup G} {τ : ↥P →* Module.End ℂ V} (hρ : ρ.IsIrreducible)\n  (hτ : ∀ (g : ↥P) (h : H), τ g * ρ h = ρ ((act ↑g) h) * τ g) (y : ↥(Langlands.ProjectiveLift.hatP P)),\n  (↑↑y).1 = 1 → Langlands.ProjectiveLift.scal ((Langlands.ProjectiveLift.phi hρ hτ) y) = (↑↑y).2"
+    },
+    "Langlands.ProjectiveLift.transfer_phi_of_fst_eq_one": {
+      "kind": "theorem",
+      "file": "Langlands/Local/ProjectiveLift.lean",
+      "line": 280,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {H : Type u_1} {G : Type u_2} {V : Type u_3} [inst : Group H] [inst_1 : Group G] [inst_2 : AddCommGroup V]\n  [inst_3 : Module ℂ V] {ρ : Representation ℂ H V} {act : G →* MulAut H} [inst_4 : FiniteDimensional ℂ V]\n  {P : Subgroup G} {τ : ↥P →* Module.End ℂ V} (hρ : ρ.IsIrreducible)\n  (hτ : ∀ (g : ↥P) (h : H), τ g * ρ h = ρ ((act ↑g) h) * τ g) [inst_5 : (Langlands.ProjectiveLift.hatP P).FiniteIndex],\n  Function.Surjective ⇑(Langlands.ProjectiveLift.proj ρ act) →\n    ∀ (x : ↥(Langlands.ProjectiveLift.hatG ρ act)),\n      (↑x).1 = 1 →\n        ∀ (ζ : ℂˣ),\n          (↑x).2 = Langlands.ProjectiveLift.scal ζ → (Langlands.ProjectiveLift.phi hρ hτ).transfer x = ζ ^ P.index"
+    },
+    "Langlands.ProjectiveLift.twist": {
+      "kind": "def",
+      "file": "Langlands/Local/ProjectiveLift.lean",
+      "line": 298,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{H : Type u_1} →\n  {G : Type u_2} →\n    {V : Type u_3} →\n      [inst : Group H] →\n        [inst_1 : Group G] →\n          [inst_2 : AddCommGroup V] →\n            [inst_3 : Module ℂ V] →\n              {ρ : Representation ℂ H V} →\n                {act : G →* MulAut H} →\n                  (↥(Langlands.ProjectiveLift.hatG ρ act) →* ℂˣ) →\n                    ↥(Langlands.ProjectiveLift.hatG ρ act) →* (Module.End ℂ V)ˣ"
+    },
+    "Langlands.Quaternion.aeval_eq_zero_of_sq_eq_charpoly": {
+      "kind": "theorem",
+      "file": "Langlands/Local/QuaternionEmbedding.lean",
+      "line": 121,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u_1} [inst : Field K] {D : Type u_2} [inst_1 : DivisionRing D] [inst_2 : Algebra K D]\n  [inst_3 : FiniteDimensional K D] {d : D} {p : Polynomial K},\n  p ^ 2 = LinearMap.charpoly ((Algebra.lmul K D) d) → (Polynomial.aeval d) p = 0"
+    },
+    "Langlands.Quaternion.charpoly_companion": {
+      "kind": "theorem",
+      "file": "Langlands/Local/QuaternionMatching.lean",
+      "line": 58,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u_1} [inst : Field K] (a b : K),\n  (Langlands.Quaternion.companion a b).charpoly = Polynomial.X ^ 2 + Polynomial.C a * Polynomial.X + Polynomial.C b"
+    },
+    "Langlands.Quaternion.charpoly_lmul_eq_minpoly_sq": {
+      "kind": "theorem",
+      "file": "Langlands/Local/QuaternionMatching.lean",
+      "line": 245,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u_1} [inst : Field K] {D : Type u_2} [inst_1 : DivisionRing D] [inst_2 : Algebra K D]\n  [inst_3 : FiniteDimensional K D],\n  Module.finrank K D = 4 →\n    ∀ {d : D}, (minpoly K d).natDegree = 2 → LinearMap.charpoly ((Algebra.lmul K D) d) = minpoly K d ^ 2"
+    },
+    "Langlands.Quaternion.charpoly_mulLeft": {
+      "kind": "theorem",
+      "file": "Langlands/Local/QuaternionMatching.lean",
+      "line": 205,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u_1} [inst : Field K] {D : Type u_2} [inst_1 : DivisionRing D] [inst_2 : Algebra K D]\n  [inst_3 : FiniteDimensional K D],\n  Module.finrank K D = 4 →\n    ∀ {d : D} {a b : K},\n      d * d + a • d + b • 1 = 0 →\n        (∀ (c : K), d ≠ (algebraMap K D) c) →\n          (LinearMap.mulLeft K d).charpoly = (Polynomial.X ^ 2 + Polynomial.C a * Polynomial.X + Polynomial.C b) ^ 2"
+    },
+    "Langlands.Quaternion.companion": {
+      "kind": "def",
+      "file": "Langlands/Local/QuaternionMatching.lean",
+      "line": 54,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{K : Type u_1} → [Field K] → K → K → Matrix (Fin 2) (Fin 2) K"
+    },
+    "Langlands.Quaternion.embedding": {
+      "kind": "def",
+      "file": "Langlands/Local/QuaternionEmbedding.lean",
+      "line": 97,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{K : Type u_1} →\n  [inst : Field K] →\n    {D : Type u_2} →\n      [inst_1 : DivisionRing D] →\n        [inst_2 : Algebra K D] →\n          {L : Type u_3} →\n            [inst_3 : Field L] →\n              [inst_4 : Algebra K L] →\n                Module.finrank K D = 4 → Module.finrank K L = 2 → (D →ₐ[K] Matrix (Fin 2) (Fin 2) L) → L →ₐ[K] D"
+    },
+    "Langlands.Quaternion.evalRoot": {
+      "kind": "def",
+      "file": "Langlands/Local/QuaternionMatching.lean",
+      "line": 266,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{K : Type u_1} →\n  [inst : Field K] →\n    {D : Type u_2} → [inst_1 : DivisionRing D] → [inst_2 : Algebra K D] → (d : D) → AdjoinRoot (minpoly K d) →ₐ[K] D"
+    },
+    "Langlands.Quaternion.finrank_fin_two_fun": {
+      "kind": "theorem",
+      "file": "Langlands/Local/QuaternionEmbedding.lean",
+      "line": 77,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u_1} [inst : Field K] {L : Type u_3} [inst_1 : Field L] [inst_2 : Algebra K L],\n  Module.finrank K L = 2 → Module.finrank K (Fin 2 → L) = 4"
+    },
+    "Langlands.Quaternion.iota": {
+      "kind": "def",
+      "file": "Langlands/Local/QuaternionMatching.lean",
+      "line": 73,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{K : Type u_1} →\n  [inst : Field K] → {D : Type u_2} → [inst_1 : DivisionRing D] → [inst_2 : Algebra K D] → D → (Fin 2 → K) →ₗ[K] D"
+    },
+    "Langlands.Quaternion.iota_apply": {
+      "kind": "theorem",
+      "file": "Langlands/Local/QuaternionMatching.lean",
+      "line": 82,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u_1} [inst : Field K] {D : Type u_2} [inst_1 : DivisionRing D] [inst_2 : Algebra K D] {d : D}\n  (w : Fin 2 → K), (Langlands.Quaternion.iota d) w = w 0 • 1 + w 1 • d"
+    },
+    "Langlands.Quaternion.iota_companion": {
+      "kind": "theorem",
+      "file": "Langlands/Local/QuaternionMatching.lean",
+      "line": 97,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u_1} [inst : Field K] {D : Type u_2} [inst_1 : DivisionRing D] [inst_2 : Algebra K D] {d : D} {a b : K},\n  d * d + a • d + b • 1 = 0 →\n    ∀ (w : Fin 2 → K),\n      d * (Langlands.Quaternion.iota d) w =\n        (Langlands.Quaternion.iota d) ((Langlands.Quaternion.companion a b).mulVec w)"
+    },
+    "Langlands.Quaternion.iota_injective": {
+      "kind": "theorem",
+      "file": "Langlands/Local/QuaternionMatching.lean",
+      "line": 113,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u_1} [inst : Field K] {D : Type u_2} [inst_1 : DivisionRing D] [inst_2 : Algebra K D] {d : D},\n  (∀ (c : K), d ≠ (algebraMap K D) c) → Function.Injective ⇑(Langlands.Quaternion.iota d)"
+    },
+    "Langlands.Quaternion.iota_inv_mem": {
+      "kind": "theorem",
+      "file": "Langlands/Local/QuaternionMatching.lean",
+      "line": 130,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u_1} [inst : Field K] {D : Type u_2} [inst_1 : DivisionRing D] [inst_2 : Algebra K D] {d : D} {a b : K},\n  d * d + a • d + b • 1 = 0 →\n    (∀ (c : K), d ≠ (algebraMap K D) c) →\n      ∀ {y : D}, y ∈ (Langlands.Quaternion.iota d).range → y⁻¹ ∈ (Langlands.Quaternion.iota d).range"
+    },
+    "Langlands.Quaternion.iota_mul": {
+      "kind": "theorem",
+      "file": "Langlands/Local/QuaternionMatching.lean",
+      "line": 87,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u_1} [inst : Field K] {D : Type u_2} [inst_1 : DivisionRing D] [inst_2 : Algebra K D] {d : D} {a b : K},\n  d * d + a • d + b • 1 = 0 →\n    ∀ (p q : Fin 2 → K),\n      (Langlands.Quaternion.iota d) p * (Langlands.Quaternion.iota d) q =\n        (Langlands.Quaternion.iota d) ![p 0 * q 0 - b * (p 1 * q 1), p 0 * q 1 + p 1 * q 0 - a * (p 1 * q 1)]"
+    },
+    "Langlands.Quaternion.minpoly_eq_of_natDegree_two": {
+      "kind": "theorem",
+      "file": "Langlands/Local/QuaternionMatching.lean",
+      "line": 233,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u_1} [inst : Field K] {D : Type u_2} [inst_1 : DivisionRing D] [inst_2 : Algebra K D]\n  [FiniteDimensional K D] {d : D},\n  (minpoly K d).natDegree = 2 →\n    minpoly K d =\n      Polynomial.X ^ 2 + Polynomial.C ((minpoly K d).coeff 1) * Polynomial.X + Polynomial.C ((minpoly K d).coeff 0)"
+    },
+    "Langlands.Quaternion.natDegree_minpoly_dvd": {
+      "kind": "theorem",
+      "file": "Langlands/Local/QuaternionMatching.lean",
+      "line": 272,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u_1} [inst : Field K] {D : Type u_2} [inst_1 : DivisionRing D] [inst_2 : Algebra K D]\n  [FiniteDimensional K D] (d : D), (minpoly K d).natDegree ∣ Module.finrank K D"
+    },
+    "Langlands.Quaternion.natDegree_minpoly_eq_two": {
+      "kind": "theorem",
+      "file": "Langlands/Local/QuaternionMatching.lean",
+      "line": 284,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u_1} [inst : Field K] {D : Type u_2} [inst_1 : DivisionRing D] [inst_2 : Algebra K D]\n  [FiniteDimensional K D] [Algebra.IsCentral K D],\n  Module.finrank K D = 4 → ∀ {d : D}, d ∉ Set.range ⇑(algebraMap K D) → (minpoly K d).natDegree = 2"
+    },
+    "Langlands.Quaternion.nonempty_algHom_of_algEquiv": {
+      "kind": "theorem",
+      "file": "Langlands/Local/QuaternionEmbedding.lean",
+      "line": 116,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u_1} [inst : Field K] {D : Type u_2} [inst_1 : DivisionRing D] [inst_2 : Algebra K D] {L : Type u_3}\n  [inst_3 : Field L] [inst_4 : Algebra K L],\n  Module.finrank K D = 4 →\n    Module.finrank K L = 2 → ∀ (φ : TensorProduct K L D ≃ₐ[L] Matrix (Fin 2) (Fin 2) L), Nonempty (L →ₐ[K] D)"
+    },
+    "Langlands.Quaternion.orbitEquiv": {
+      "kind": "def",
+      "file": "Langlands/Local/QuaternionEmbedding.lean",
+      "line": 83,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{K : Type u_1} →\n  [inst : Field K] →\n    {D : Type u_2} →\n      [inst_1 : DivisionRing D] →\n        [inst_2 : Algebra K D] →\n          {L : Type u_3} →\n            [inst_3 : Field L] →\n              [inst_4 : Algebra K L] →\n                Module.finrank K D = 4 → Module.finrank K L = 2 → (D →ₐ[K] Matrix (Fin 2) (Fin 2) L) → D ≃ₗ[K] Fin 2 → L"
+    },
+    "Langlands.Quaternion.orbitEquiv_apply": {
+      "kind": "theorem",
+      "file": "Langlands/Local/QuaternionEmbedding.lean",
+      "line": 92,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u_1} [inst : Field K] {D : Type u_2} [inst_1 : DivisionRing D] [inst_2 : Algebra K D] {L : Type u_3}\n  [inst_3 : Field L] [inst_4 : Algebra K L] (h4 : Module.finrank K D = 4) (h2 : Module.finrank K L = 2)\n  (ρ : D →ₐ[K] Matrix (Fin 2) (Fin 2) L) (d : D),\n  (Langlands.Quaternion.orbitEquiv h4 h2 ρ) d = (ρ d).mulVec (Pi.single 0 1)"
+    },
+    "Langlands.Quaternion.orbitMap": {
+      "kind": "def",
+      "file": "Langlands/Local/QuaternionEmbedding.lean",
+      "line": 55,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{K : Type u_1} →\n  [inst : Field K] →\n    {D : Type u_2} →\n      [inst_1 : DivisionRing D] →\n        [inst_2 : Algebra K D] →\n          {L : Type u_3} →\n            [inst_3 : Field L] →\n              [inst_4 : Algebra K L] → (D →ₐ[K] Matrix (Fin 2) (Fin 2) L) → (Fin 2 → L) → D →ₗ[K] Fin 2 → L"
+    },
+    "Langlands.Quaternion.orbitMap_apply": {
+      "kind": "theorem",
+      "file": "Langlands/Local/QuaternionEmbedding.lean",
+      "line": 62,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u_1} [inst : Field K] {D : Type u_2} [inst_1 : DivisionRing D] [inst_2 : Algebra K D] {L : Type u_3}\n  [inst_3 : Field L] [inst_4 : Algebra K L] (ρ : D →ₐ[K] Matrix (Fin 2) (Fin 2) L) (v : Fin 2 → L) (d : D),\n  (Langlands.Quaternion.orbitMap ρ v) d = (ρ d).mulVec v"
+    },
+    "Langlands.Quaternion.orbitMap_injective": {
+      "kind": "theorem",
+      "file": "Langlands/Local/QuaternionEmbedding.lean",
+      "line": 66,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u_1} [inst : Field K] {D : Type u_2} [inst_1 : DivisionRing D] [inst_2 : Algebra K D] {L : Type u_3}\n  [inst_3 : Field L] [inst_4 : Algebra K L] (ρ : D →ₐ[K] Matrix (Fin 2) (Fin 2) L) {v : Fin 2 → L},\n  v ≠ 0 → Function.Injective ⇑(Langlands.Quaternion.orbitMap ρ v)"
+    },
+    "Langlands.Quaternion.phi": {
+      "kind": "def",
+      "file": "Langlands/Local/QuaternionMatching.lean",
+      "line": 165,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{K : Type u_1} →\n  [inst : Field K] →\n    {D : Type u_2} → [inst_1 : DivisionRing D] → [inst_2 : Algebra K D] → D → D → (Fin 2 → K) × (Fin 2 → K) →ₗ[K] D"
+    },
+    "Langlands.Quaternion.phi_apply": {
+      "kind": "theorem",
+      "file": "Langlands/Local/QuaternionMatching.lean",
+      "line": 170,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u_1} [inst : Field K] {D : Type u_2} [inst_1 : DivisionRing D] [inst_2 : Algebra K D] {d : D} (e : D)\n  (v w : Fin 2 → K),\n  (Langlands.Quaternion.phi d e) (v, w) = (Langlands.Quaternion.iota d) v + (Langlands.Quaternion.iota d) w * e"
+    },
+    "Langlands.Quaternion.phi_comm": {
+      "kind": "theorem",
+      "file": "Langlands/Local/QuaternionMatching.lean",
+      "line": 193,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u_1} [inst : Field K] {D : Type u_2} [inst_1 : DivisionRing D] [inst_2 : Algebra K D] {d : D} {a b : K},\n  d * d + a • d + b • 1 = 0 →\n    ∀ (e : D) (x : (Fin 2 → K) × (Fin 2 → K)),\n      d * (Langlands.Quaternion.phi d e) x =\n        (Langlands.Quaternion.phi d e)\n          (((Langlands.Quaternion.companion a b).mulVecLin.prodMap (Langlands.Quaternion.companion a b).mulVecLin) x)"
+    },
+    "Langlands.Quaternion.phi_injective": {
+      "kind": "theorem",
+      "file": "Langlands/Local/QuaternionMatching.lean",
+      "line": 173,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u_1} [inst : Field K] {D : Type u_2} [inst_1 : DivisionRing D] [inst_2 : Algebra K D] {d : D} {a b : K},\n  d * d + a • d + b • 1 = 0 →\n    (∀ (c : K), d ≠ (algebraMap K D) c) →\n      ∀ e ∉ (Langlands.Quaternion.iota d).range, Function.Injective ⇑(Langlands.Quaternion.phi d e)"
+    },
+    "Langlands.QuaternionCharacterTheory": {
+      "kind": "def",
+      "file": "Langlands/Local/JacquetLanglandsReduction.lean",
+      "line": 106,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "Prop"
+    },
     "Langlands.RamanujanGL": {
       "kind": "def",
       "file": "Langlands/Statements/GlobalGL.lean",
@@ -63352,6 +65273,17 @@
       ],
       "type": "(K : Type u) →\n  [inst : Field K] →\n    {G : Type u} →\n      [inst_1 : Group G] → [inst_2 : TopologicalSpace G] → Langlands.SmoothRep G → (Kˣ →* G) → (Kˣ →* ℂˣ) → Prop"
     },
+    "Langlands.SmoothRep.HasCharacter": {
+      "kind": "def",
+      "file": "Langlands/Local/JacquetLanglandsReduction.lean",
+      "line": 65,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{G : Type u} → [inst : Group G] → [inst_1 : TopologicalSpace G] → Langlands.SmoothRep G → (G → ℂ) → Prop"
+    },
     "Langlands.SmoothRep.HasCompactOpenExhaustion": {
       "kind": "def",
       "file": "Langlands/Smooth/Bruhat.lean",
@@ -63428,6 +65360,28 @@
         "propext"
       ],
       "type": "{G : Type u} → [inst : Group G] → [inst_1 : TopologicalSpace G] → Langlands.SmoothRep G → G → ℂ → Prop"
+    },
+    "Langlands.SmoothRep.IsCharacterValue.of_iso": {
+      "kind": "theorem",
+      "file": "Langlands/Local/CharacterValue.lean",
+      "line": 75,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {G : Type u} [inst : Group G] [inst_1 : TopologicalSpace G] {π π' : Langlands.SmoothRep G},\n  π.Iso π' → ∀ {g : G} {c : ℂ}, π.IsCharacterValue g c → π'.IsCharacterValue g c"
+    },
+    "Langlands.SmoothRep.IsCharacterValue.unique": {
+      "kind": "theorem",
+      "file": "Langlands/Local/CharacterValue.lean",
+      "line": 150,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {G : Type u} [inst : Group G] [inst_1 : TopologicalSpace G] [IsTopologicalGroup G] {π : Langlands.SmoothRep G}\n  [FiniteDimensional ℂ π.V],\n  (∀ (U₀ : Subgroup G), IsOpen ↑U₀ → ∃ U ≤ U₀, IsOpen ↑U ∧ IsCompact ↑U) →\n    ∀ {g : G} {c c' : ℂ}, π.IsCharacterValue g c → π.IsCharacterValue g c' → c = c'"
     },
     "Langlands.SmoothRep.IsCompactOpenSubgroupOf": {
       "kind": "def",
@@ -64571,6 +66525,28 @@
       ],
       "type": "∀ {K : Type u} [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K]\n  [inst_3 : IsNonarchimedeanLocalField K] (π : Langlands.SmoothRep (GL (Fin 2) K)),\n  π.IsIrreducible → ¬π.IsJacquetCuspidal → π.IsAdmissible"
     },
+    "Langlands.SmoothRep.isCharacterValue_iff_trace": {
+      "kind": "theorem",
+      "file": "Langlands/Local/CharacterValue.lean",
+      "line": 116,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {G : Type u} [inst : Group G] [inst_1 : TopologicalSpace G] [IsTopologicalGroup G] (π : Langlands.SmoothRep G)\n  [FiniteDimensional ℂ π.V],\n  (∀ (U₀ : Subgroup G), IsOpen ↑U₀ → ∃ U ≤ U₀, IsOpen ↑U ∧ IsCompact ↑U) →\n    ∀ (g : G) (c : ℂ), π.IsCharacterValue g c ↔ c = (LinearMap.trace ℂ π.V) (π.ρ g)"
+    },
+    "Langlands.SmoothRep.isOpen_ker": {
+      "kind": "theorem",
+      "file": "Langlands/Local/CharacterValue.lean",
+      "line": 102,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {G : Type u} [inst : Group G] [inst_1 : TopologicalSpace G] [IsTopologicalGroup G] (π : Langlands.SmoothRep G)\n  [FiniteDimensional ℂ π.V], IsOpen ↑(MonoidHom.ker π.ρ)"
+    },
     "Langlands.SmoothRep.isStableSubspace_range": {
       "kind": "theorem",
       "file": "Langlands/Smooth/Classification.lean",
@@ -65358,6 +67334,17 @@
         "propext"
       ],
       "type": "∀ {G : Type u} [inst : Group G] [inst_1 : TopologicalSpace G] (π : Langlands.SmoothRep G) {N : Subgroup G} {n : G},\n  n ∈ N → ∀ (v : π.V), (π.ρ n) v - v ∈ π.jacquetKer N"
+    },
+    "Langlands.SmoothRep.sum_dual_eq_trace": {
+      "kind": "theorem",
+      "file": "Langlands/Local/CharacterValue.lean",
+      "line": 48,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V] [FiniteDimensional ℂ V] {m : ℕ} (x : Fin m → V)\n  (l : Fin m → Module.Dual ℂ V),\n  (∀ (i j : Fin m), (l i) (x j) = if i = j then 1 else 0) →\n    (∀ (y : V), y ∈ Submodule.span ℂ (Set.range x)) → ∀ (f : V →ₗ[ℂ] V), ∑ i, (l i) (f (x i)) = (LinearMap.trace ℂ V) f"
     },
     "Langlands.SmoothRep.trivialRep": {
       "kind": "def",
@@ -87657,6 +89644,649 @@
       ],
       "type": "∀ {M : Type u_1} [inst : CommGroup M] {κ : Type u_5} (x : M) (s : Finset κ) (f : κ → ℤ),\n  x ^ ∑ k ∈ s, f k = ∏ k ∈ s, x ^ f k"
     },
+    "Langlands.TraceFormula.ClassIdx": {
+      "kind": "def",
+      "file": "Langlands/TraceFormula/Classes.lean",
+      "line": 94,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(Γ : Type u) → (X : Type v) → [inst : Group Γ] → [MulAction Γ X] → Type (max u v)"
+    },
+    "Langlands.TraceFormula.IsBiInvariant": {
+      "kind": "def",
+      "file": "Langlands/TraceFormula/Selberg.lean",
+      "line": 66,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{G : Type u} → [inst : Group G] → Subgroup G → (G → ℂ) → Prop"
+    },
+    "Langlands.TraceFormula.IsCocompact": {
+      "kind": "def",
+      "file": "Langlands/TraceFormula/Selberg.lean",
+      "line": 108,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{G : Type u} → [inst : Group G] → Subgroup G → [TopologicalSpace G] → Prop"
+    },
+    "Langlands.TraceFormula.IsKernel": {
+      "kind": "inductive",
+      "file": "Langlands/TraceFormula/PreTrace.lean",
+      "line": 67,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(Γ : Type u) → {X : Type v} → [inst : Group Γ] → [MulAction Γ X] → (X → X → ℂ) → Prop"
+    },
+    "Langlands.TraceFormula.IsKernel.fin": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/PreTrace.lean",
+      "line": 72,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {Γ : Type u} {X : Type v} [inst : Group Γ] [inst_1 : MulAction Γ X] {k : X → X → ℂ},\n  Langlands.TraceFormula.IsKernel Γ k → ∀ (x : X), (Function.support (k x)).Finite"
+    },
+    "Langlands.TraceFormula.IsKernel.inv": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/PreTrace.lean",
+      "line": 70,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {Γ : Type u} {X : Type v} [inst : Group Γ] [inst_1 : MulAction Γ X] {k : X → X → ℂ},\n  Langlands.TraceFormula.IsKernel Γ k → ∀ (γ : Γ) (x y : X), k (γ • x) (γ • y) = k x y"
+    },
+    "Langlands.TraceFormula.IsNeat": {
+      "kind": "def",
+      "file": "Langlands/TraceFormula/Selberg.lean",
+      "line": 112,
+      "axioms": [
+        "propext"
+      ],
+      "type": "{G : Type u} → [inst : Group G] → Subgroup G → Subgroup G → Prop"
+    },
+    "Langlands.TraceFormula.IsNeat.eq_one": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/Selberg.lean",
+      "line": 136,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {G : Type u} [inst : Group G] {Γ K : Subgroup G},\n  Langlands.TraceFormula.IsNeat Γ K → ∀ {γ : ↥Γ} {a : G ⧸ K}, γ • a = a → γ = 1"
+    },
+    "Langlands.TraceFormula.apply_classMap": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/Classes.lean",
+      "line": 169,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {Γ : Type u} {X : Type v} [inst : Group Γ] [inst_1 : MulAction Γ X] {F : X → Γ → ℂ},\n  (∀ (δ : Γ) (x : X) (γ : Γ), F (δ • x) (δ * γ * δ⁻¹) = F x γ) →\n    ∀ (s : Langlands.TraceFormula.ClassIdx Γ X),\n      F (Quotient.out (Langlands.TraceFormula.classMap s).1) (Langlands.TraceFormula.classMap s).2 =\n        F (Quotient.out s.snd) (Quotient.out s.fst)"
+    },
+    "Langlands.TraceFormula.card_mul_trace_rightConv": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/Finite.lean",
+      "line": 128,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {G : Type u} [inst : Group G] (Γ : Subgroup G) [inst_1 : Finite G] (f : G → ℂ),\n  ↑(Nat.card ↥Γ) * (LinearMap.trace ℂ ↥(Langlands.TraceFormula.invFun (↥Γ) G)) (Langlands.TraceFormula.rightConv Γ f) =\n    ∑ᶠ (x : G) (γ : ↥Γ), f (x⁻¹ * ↑γ * x)"
+    },
+    "Langlands.TraceFormula.card_orbit_mul_card_stabilizer": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/Finite.lean",
+      "line": 78,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {H : Type u} {Y : Type v} [inst : Group H] [inst_1 : MulAction H Y] [Finite H] (y : Y),\n  Nat.card ↑(MulAction.orbit H y) * Nat.card ↥(MulAction.stabilizer H y) = Nat.card H"
+    },
+    "Langlands.TraceFormula.classMap": {
+      "kind": "def",
+      "file": "Langlands/TraceFormula/Classes.lean",
+      "line": 98,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{Γ : Type u} →\n  {X : Type v} →\n    [inst : Group Γ] →\n      [inst_1 : MulAction Γ X] → Langlands.TraceFormula.ClassIdx Γ X → MulAction.orbitRel.Quotient Γ X × Γ"
+    },
+    "Langlands.TraceFormula.classMap_bijective": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/Classes.lean",
+      "line": 107,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {Γ : Type u} {X : Type v} [inst : Group Γ] [inst_1 : MulAction Γ X],\n  (∀ (γ : Γ) (x : X), γ • x = x → γ = 1) → Function.Bijective Langlands.TraceFormula.classMap"
+    },
+    "Langlands.TraceFormula.convKer": {
+      "kind": "def",
+      "file": "Langlands/TraceFormula/Finite.lean",
+      "line": 88,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{G : Type u} → [Group G] → (G → ℂ) → G → G → ℂ"
+    },
+    "Langlands.TraceFormula.exists_smul_eq_out": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/Classes.lean",
+      "line": 78,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {Γ : Type u} {X : Type v} [inst : Group Γ] [inst_1 : MulAction Γ X] (x : X), ∃ δ, δ • x = (Quotient.mk'' x).out"
+    },
+    "Langlands.TraceFormula.finite_quotient": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/Selberg.lean",
+      "line": 121,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {G : Type u} [inst : Group G] {Γ K : Subgroup G} [inst_1 : TopologicalSpace G] [IsTopologicalGroup G],\n  IsOpen ↑K → Langlands.TraceFormula.IsCocompact Γ → Finite (MulAction.orbitRel.Quotient (↥Γ) (G ⧸ K))"
+    },
+    "Langlands.TraceFormula.finsum_comm_of_finite": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/Finite.lean",
+      "line": 70,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {α : Type u_1} {β : Type u_2} [Finite α] [Finite β] (g : α → β → ℂ),\n  ∑ᶠ (a : α) (b : β), g a b = ∑ᶠ (b : β) (a : α), g a b"
+    },
+    "Langlands.TraceFormula.finsum_conjAct_smul": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/Finite.lean",
+      "line": 143,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {G : Type u} [inst : Group G] (Γ : Subgroup G) [Finite G] (f : G → ℂ) (δ : ConjAct ↥Γ) (γ : ↥Γ),\n  ∑ᶠ (x : G), f (x⁻¹ * ↑(δ • γ) * x) = ∑ᶠ (x : G), f (x⁻¹ * ↑γ * x)"
+    },
+    "Langlands.TraceFormula.finsum_conj_smul": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/Finite.lean",
+      "line": 120,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {G : Type u} [inst : Group G] (Γ : Subgroup G) [Finite G] (f : G → ℂ) (δ : ↥Γ) (x : G),\n  ∑ᶠ (γ : ↥Γ), f ((δ • x)⁻¹ * ↑γ * δ • x) = ∑ᶠ (γ : ↥Γ), f (x⁻¹ * ↑γ * x)"
+    },
+    "Langlands.TraceFormula.finsum_eq_finsum_conjClasses": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/Classes.lean",
+      "line": 175,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {Γ : Type u} {X : Type v} [inst : Group Γ] [inst_1 : MulAction Γ X] [Finite (MulAction.orbitRel.Quotient Γ X)],\n  (∀ (γ : Γ) (x : X), γ • x = x → γ = 1) →\n    ∀ {F : X → Γ → ℂ},\n      (∀ (δ : Γ) (x : X) (γ : Γ), F (δ • x) (δ * γ * δ⁻¹) = F x γ) →\n        (∀ (x : X), (Function.support (F x)).Finite) →\n          ∑ᶠ (q : MulAction.orbitRel.Quotient Γ X) (γ : Γ), F (Quotient.out q) γ =\n            ∑ᶠ (c : MulAction.orbitRel.Quotient (ConjAct Γ) Γ) (z :\n              MulAction.orbitRel.Quotient (↥(Subgroup.centralizer {Quotient.out c})) X),\n              F (Quotient.out z) (Quotient.out c)"
+    },
+    "Langlands.TraceFormula.finsum_eq_finsum_orbits": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/Finite.lean",
+      "line": 56,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {H : Type u} {Y : Type v} [inst : Group H] [inst_1 : MulAction H Y] [Finite Y] {g : Y → ℂ},\n  (∀ (h : H) (y : Y), g (h • y) = g y) →\n    ∑ᶠ (y : Y), g y =\n      ∑ᶠ (q : MulAction.orbitRel.Quotient H Y), ↑(Nat.card ↑(MulAction.orbit H (Quotient.out q))) * g (Quotient.out q)"
+    },
+    "Langlands.TraceFormula.finsum_sigma": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/Classes.lean",
+      "line": 50,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {ι : Type u} {β : ι → Type v} (g : (i : ι) × β i → ℂ),\n  (Function.support g).Finite → ∑ᶠ (s : (i : ι) × β i), g s = ∑ᶠ (i : ι) (b : β i), g ⟨i, b⟩"
+    },
+    "Langlands.TraceFormula.heckeKer": {
+      "kind": "def",
+      "file": "Langlands/TraceFormula/Selberg.lean",
+      "line": 72,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{G : Type u} →\n  [inst : Group G] → {K : Subgroup G} → {f : G → ℂ} → Langlands.TraceFormula.IsBiInvariant K f → G ⧸ K → G ⧸ K → ℂ"
+    },
+    "Langlands.TraceFormula.heckeKer_mk": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/Selberg.lean",
+      "line": 79,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {G : Type u} [inst : Group G] {K : Subgroup G} {f : G → ℂ} (hf : Langlands.TraceFormula.IsBiInvariant K f) (x y : G),\n  Langlands.TraceFormula.heckeKer hf ↑x ↑y = f (x⁻¹ * y)"
+    },
+    "Langlands.TraceFormula.heckeOp": {
+      "kind": "def",
+      "file": "Langlands/TraceFormula/Selberg.lean",
+      "line": 174,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{G : Type u} →\n  [inst : Group G] →\n    (Γ : Subgroup G) →\n      {K : Subgroup G} →\n        {f : G → ℂ} →\n          [inst_1 : TopologicalSpace G] →\n            [IsTopologicalGroup G] →\n              IsOpen ↑K →\n                Langlands.TraceFormula.IsBiInvariant K f →\n                  HasCompactSupport f →\n                    ↥(Langlands.TraceFormula.invFun (↥Γ) (G ⧸ K)) →ₗ[ℂ] ↥(Langlands.TraceFormula.invFun (↥Γ) (G ⧸ K))"
+    },
+    "Langlands.TraceFormula.heckeOp_apply": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/Selberg.lean",
+      "line": 179,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {G : Type u} [inst : Group G] (Γ : Subgroup G) {K : Subgroup G} {f : G → ℂ} [inst_1 : TopologicalSpace G]\n  [inst_2 : IsTopologicalGroup G] (hK : IsOpen ↑K) (hf : Langlands.TraceFormula.IsBiInvariant K f)\n  (hc : HasCompactSupport f) (φ : ↥(Langlands.TraceFormula.invFun (↥Γ) (G ⧸ K))) (x : G),\n  ↑((Langlands.TraceFormula.heckeOp Γ hK hf hc) φ) ↑x = ∑ᶠ (b : G ⧸ K), f (x⁻¹ * Quotient.out b) * ↑φ b"
+    },
+    "Langlands.TraceFormula.invFun": {
+      "kind": "def",
+      "file": "Langlands/TraceFormula/PreTrace.lean",
+      "line": 54,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(Γ : Type u) → (X : Type v) → [inst : Group Γ] → [MulAction Γ X] → Submodule ℂ (X → ℂ)"
+    },
+    "Langlands.TraceFormula.invFunEquiv": {
+      "kind": "def",
+      "file": "Langlands/TraceFormula/PreTrace.lean",
+      "line": 118,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(Γ : Type u) →\n  (X : Type v) →\n    [inst : Group Γ] →\n      [inst_1 : MulAction Γ X] → ↥(Langlands.TraceFormula.invFun Γ X) ≃ₗ[ℂ] MulAction.orbitRel.Quotient Γ X → ℂ"
+    },
+    "Langlands.TraceFormula.invFunEquiv_apply": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/PreTrace.lean",
+      "line": 139,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {Γ : Type u} {X : Type v} [inst : Group Γ] [inst_1 : MulAction Γ X] (φ : ↥(Langlands.TraceFormula.invFun Γ X))\n  (q : MulAction.orbitRel.Quotient Γ X), (Langlands.TraceFormula.invFunEquiv Γ X) φ q = ↑φ (Quotient.out q)"
+    },
+    "Langlands.TraceFormula.invFunEquiv_symm_apply": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/PreTrace.lean",
+      "line": 145,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {Γ : Type u} {X : Type v} [inst : Group Γ] [inst_1 : MulAction Γ X] (f : MulAction.orbitRel.Quotient Γ X → ℂ) (x : X),\n  ↑((Langlands.TraceFormula.invFunEquiv Γ X).symm f) x = f (Quotient.mk'' x)"
+    },
+    "Langlands.TraceFormula.isKernel_convKer": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/Finite.lean",
+      "line": 91,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {G : Type u} [inst : Group G] (Γ : Subgroup G) [Finite G] (f : G → ℂ),\n  Langlands.TraceFormula.IsKernel (↥Γ) (Langlands.TraceFormula.convKer f)"
+    },
+    "Langlands.TraceFormula.isKernel_heckeKer": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/Selberg.lean",
+      "line": 85,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {G : Type u} [inst : Group G] {K : Subgroup G} {f : G → ℂ} (Γ : Subgroup G) [inst_1 : TopologicalSpace G]\n  [IsTopologicalGroup G],\n  IsOpen ↑K →\n    ∀ (hf : Langlands.TraceFormula.IsBiInvariant K f),\n      HasCompactSupport f → Langlands.TraceFormula.IsKernel (↥Γ) (Langlands.TraceFormula.heckeKer hf)"
+    },
+    "Langlands.TraceFormula.isNeat_of_torsionFree": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/Selberg.lean",
+      "line": 144,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {G : Type u} [inst : Group G] {Γ K : Subgroup G} [inst_1 : TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]\n  [DiscreteTopology ↥Γ], IsCompact ↑K → (∀ (γ : ↥Γ), IsOfFinOrder γ → γ = 1) → Langlands.TraceFormula.IsNeat Γ K"
+    },
+    "Langlands.TraceFormula.kerApply": {
+      "kind": "def",
+      "file": "Langlands/TraceFormula/PreTrace.lean",
+      "line": 74,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{X : Type v} → (X → X → ℂ) → (X → ℂ) → X → ℂ"
+    },
+    "Langlands.TraceFormula.kerApply_add": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/PreTrace.lean",
+      "line": 79,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {X : Type v} {k : X → X → ℂ},\n  (∀ (x : X), (Function.support (k x)).Finite) →\n    ∀ (φ ψ : X → ℂ),\n      Langlands.TraceFormula.kerApply k (φ + ψ) =\n        Langlands.TraceFormula.kerApply k φ + Langlands.TraceFormula.kerApply k ψ"
+    },
+    "Langlands.TraceFormula.kerApply_mem": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/PreTrace.lean",
+      "line": 95,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {Γ : Type u} {X : Type v} [inst : Group Γ] [inst_1 : MulAction Γ X] {k : X → X → ℂ},\n  Langlands.TraceFormula.IsKernel Γ k →\n    ∀ {φ : X → ℂ},\n      φ ∈ Langlands.TraceFormula.invFun Γ X → Langlands.TraceFormula.kerApply k φ ∈ Langlands.TraceFormula.invFun Γ X"
+    },
+    "Langlands.TraceFormula.kerApply_smul": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/PreTrace.lean",
+      "line": 87,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {X : Type v} {k : X → X → ℂ} (c : ℂ) (φ : X → ℂ),\n  Langlands.TraceFormula.kerApply k (c • φ) = c • Langlands.TraceFormula.kerApply k φ"
+    },
+    "Langlands.TraceFormula.kerLin": {
+      "kind": "def",
+      "file": "Langlands/TraceFormula/PreTrace.lean",
+      "line": 103,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{X : Type v} → {k : X → X → ℂ} → (∀ (x : X), (Function.support (k x)).Finite) → (X → ℂ) →ₗ[ℂ] X → ℂ"
+    },
+    "Langlands.TraceFormula.kerOp": {
+      "kind": "def",
+      "file": "Langlands/TraceFormula/PreTrace.lean",
+      "line": 109,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{Γ : Type u} →\n  {X : Type v} →\n    [inst : Group Γ] →\n      [inst_1 : MulAction Γ X] →\n        {k : X → X → ℂ} →\n          Langlands.TraceFormula.IsKernel Γ k →\n            ↥(Langlands.TraceFormula.invFun Γ X) →ₗ[ℂ] ↥(Langlands.TraceFormula.invFun Γ X)"
+    },
+    "Langlands.TraceFormula.kerOp.congr_simp": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/PreTrace.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {Γ : Type u} {X : Type v} [inst : Group Γ] [inst_1 : MulAction Γ X] {k k_1 : X → X → ℂ} (e_k : k = k_1)\n  (hk : Langlands.TraceFormula.IsKernel Γ k), Langlands.TraceFormula.kerOp hk = Langlands.TraceFormula.kerOp ⋯"
+    },
+    "Langlands.TraceFormula.kerOp_apply": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/PreTrace.lean",
+      "line": 113,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {Γ : Type u} {X : Type v} [inst : Group Γ] [inst_1 : MulAction Γ X] {k : X → X → ℂ}\n  (hk : Langlands.TraceFormula.IsKernel Γ k) (φ : ↥(Langlands.TraceFormula.invFun Γ X)) (x : X),\n  ↑((Langlands.TraceFormula.kerOp hk) φ) x = ∑ᶠ (y : X), k x y * ↑φ y"
+    },
+    "Langlands.TraceFormula.mem_centralizer_singleton": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/Classes.lean",
+      "line": 102,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {Γ : Type u} [inst : Group Γ] {γ θ : Γ}, θ ∈ Subgroup.centralizer {γ} ↔ γ * θ = θ * γ"
+    },
+    "Langlands.TraceFormula.mem_invFun": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/PreTrace.lean",
+      "line": 63,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {Γ : Type u} {X : Type v} [inst : Group Γ] [inst_1 : MulAction Γ X] {φ : X → ℂ},\n  φ ∈ Langlands.TraceFormula.invFun Γ X ↔ ∀ (γ : Γ) (x : X), φ (γ • x) = φ x"
+    },
+    "Langlands.TraceFormula.mk_eq_iff": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/PreTrace.lean",
+      "line": 149,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {Γ : Type u} {X : Type v} [inst : Group Γ] [inst_1 : MulAction Γ X] {y : X} {q : MulAction.orbitRel.Quotient Γ X},\n  Quotient.mk'' y = q ↔ y ∈ MulAction.orbit Γ (Quotient.out q)"
+    },
+    "Langlands.TraceFormula.rightConv": {
+      "kind": "def",
+      "file": "Langlands/TraceFormula/Finite.lean",
+      "line": 98,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{G : Type u} →\n  [inst : Group G] →\n    (Γ : Subgroup G) →\n      [Finite G] → (G → ℂ) → ↥(Langlands.TraceFormula.invFun (↥Γ) G) →ₗ[ℂ] ↥(Langlands.TraceFormula.invFun (↥Γ) G)"
+    },
+    "Langlands.TraceFormula.rightConv_apply": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/Finite.lean",
+      "line": 102,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {G : Type u} [inst : Group G] (Γ : Subgroup G) [inst_1 : Finite G] (f : G → ℂ)\n  (φ : ↥(Langlands.TraceFormula.invFun (↥Γ) G)) (x : G),\n  ↑((Langlands.TraceFormula.rightConv Γ f) φ) x = ∑ᶠ (y : G), f y * ↑φ (x * y)"
+    },
+    "Langlands.TraceFormula.smul_eq_self": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/Finite.lean",
+      "line": 108,
+      "axioms": [
+        "propext"
+      ],
+      "type": "∀ {G : Type u} [inst : Group G] (Γ : Subgroup G) {γ : ↥Γ} {x : G}, γ • x = x → γ = 1"
+    },
+    "Langlands.TraceFormula.smul_mk": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/Selberg.lean",
+      "line": 118,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {G : Type u} [inst : Group G] {Γ K : Subgroup G} (γ : ↥Γ) (x : G), γ • ↑x = ↑(↑γ * x)"
+    },
+    "Langlands.TraceFormula.trace_heckeOp": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/Selberg.lean",
+      "line": 191,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {G : Type u} [inst : Group G] (Γ : Subgroup G) {K : Subgroup G} {f : G → ℂ} [inst_1 : TopologicalSpace G]\n  [inst_2 : IsTopologicalGroup G] (hK : IsOpen ↑K),\n  Langlands.TraceFormula.IsCocompact Γ →\n    Langlands.TraceFormula.IsNeat Γ K →\n      ∀ (hf : Langlands.TraceFormula.IsBiInvariant K f) (hc : HasCompactSupport f),\n        (LinearMap.trace ℂ ↥(Langlands.TraceFormula.invFun (↥Γ) (G ⧸ K))) (Langlands.TraceFormula.heckeOp Γ hK hf hc) =\n          ∑ᶠ (q : MulAction.orbitRel.Quotient (↥Γ) (G ⧸ K)) (γ : ↥Γ),\n            f ((Quotient.out (Quotient.out q))⁻¹ * ↑γ * Quotient.out (Quotient.out q))"
+    },
+    "Langlands.TraceFormula.trace_heckeOp_eq_sum_conjClasses": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/Selberg.lean",
+      "line": 214,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {G : Type u} [inst : Group G] (Γ : Subgroup G) {K : Subgroup G} {f : G → ℂ} [inst_1 : TopologicalSpace G]\n  [inst_2 : IsTopologicalGroup G] (hK : IsOpen ↑K),\n  Langlands.TraceFormula.IsCocompact Γ →\n    Langlands.TraceFormula.IsNeat Γ K →\n      ∀ (hf : Langlands.TraceFormula.IsBiInvariant K f) (hc : HasCompactSupport f),\n        (LinearMap.trace ℂ ↥(Langlands.TraceFormula.invFun (↥Γ) (G ⧸ K))) (Langlands.TraceFormula.heckeOp Γ hK hf hc) =\n          ∑ᶠ (c : MulAction.orbitRel.Quotient (ConjAct ↥Γ) ↥Γ) (z :\n            MulAction.orbitRel.Quotient (↥(Subgroup.centralizer {Quotient.out c})) (G ⧸ K)),\n            f ((Quotient.out (Quotient.out z))⁻¹ * ↑(Quotient.out c) * Quotient.out (Quotient.out z))"
+    },
+    "Langlands.TraceFormula.trace_heckeOp_eq_sum_conjClasses_of_torsionFree": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/Selberg.lean",
+      "line": 232,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {G : Type u} [inst : Group G] (Γ : Subgroup G) {K : Subgroup G} {f : G → ℂ} [inst_1 : TopologicalSpace G]\n  [inst_2 : IsTopologicalGroup G] [T2Space G] [DiscreteTopology ↥Γ] (hK : IsOpen ↑K),\n  IsCompact ↑K →\n    Langlands.TraceFormula.IsCocompact Γ →\n      (∀ (γ : ↥Γ), IsOfFinOrder γ → γ = 1) →\n        ∀ (hf : Langlands.TraceFormula.IsBiInvariant K f) (hc : HasCompactSupport f),\n          (LinearMap.trace ℂ ↥(Langlands.TraceFormula.invFun (↥Γ) (G ⧸ K)))\n              (Langlands.TraceFormula.heckeOp Γ hK hf hc) =\n            ∑ᶠ (c : MulAction.orbitRel.Quotient (ConjAct ↥Γ) ↥Γ) (z :\n              MulAction.orbitRel.Quotient (↥(Subgroup.centralizer {Quotient.out c})) (G ⧸ K)),\n              f ((Quotient.out (Quotient.out z))⁻¹ * ↑(Quotient.out c) * Quotient.out (Quotient.out z))"
+    },
+    "Langlands.TraceFormula.trace_heckeOp_of_torsionFree": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/Selberg.lean",
+      "line": 206,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {G : Type u} [inst : Group G] (Γ : Subgroup G) {K : Subgroup G} {f : G → ℂ} [inst_1 : TopologicalSpace G]\n  [inst_2 : IsTopologicalGroup G] [T2Space G] [DiscreteTopology ↥Γ] (hK : IsOpen ↑K),\n  IsCompact ↑K →\n    Langlands.TraceFormula.IsCocompact Γ →\n      (∀ (γ : ↥Γ), IsOfFinOrder γ → γ = 1) →\n        ∀ (hf : Langlands.TraceFormula.IsBiInvariant K f) (hc : HasCompactSupport f),\n          (LinearMap.trace ℂ ↥(Langlands.TraceFormula.invFun (↥Γ) (G ⧸ K)))\n              (Langlands.TraceFormula.heckeOp Γ hK hf hc) =\n            ∑ᶠ (q : MulAction.orbitRel.Quotient (↥Γ) (G ⧸ K)) (γ : ↥Γ),\n              f ((Quotient.out (Quotient.out q))⁻¹ * ↑γ * Quotient.out (Quotient.out q))"
+    },
+    "Langlands.TraceFormula.trace_kerOp": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/PreTrace.lean",
+      "line": 154,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {Γ : Type u} {X : Type v} [inst : Group Γ] [inst_1 : MulAction Γ X] {k : X → X → ℂ}\n  [Finite (MulAction.orbitRel.Quotient Γ X)] (hk : Langlands.TraceFormula.IsKernel Γ k),\n  (LinearMap.trace ℂ ↥(Langlands.TraceFormula.invFun Γ X)) (Langlands.TraceFormula.kerOp hk) =\n    ∑ᶠ (q : MulAction.orbitRel.Quotient Γ X) (y : X) (_ : y ∈ MulAction.orbit Γ (Quotient.out q)), k (Quotient.out q) y"
+    },
+    "Langlands.TraceFormula.trace_kerOp_eq_sum_conjClasses": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/Classes.lean",
+      "line": 203,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {Γ : Type u} {X : Type v} [inst : Group Γ] [inst_1 : MulAction Γ X] [Finite (MulAction.orbitRel.Quotient Γ X)]\n  {k : X → X → ℂ} (hk : Langlands.TraceFormula.IsKernel Γ k),\n  (∀ (γ : Γ) (x : X), γ • x = x → γ = 1) →\n    (LinearMap.trace ℂ ↥(Langlands.TraceFormula.invFun Γ X)) (Langlands.TraceFormula.kerOp hk) =\n      ∑ᶠ (c : MulAction.orbitRel.Quotient (ConjAct Γ) Γ) (z :\n        MulAction.orbitRel.Quotient (↥(Subgroup.centralizer {Quotient.out c})) X),\n        k (Quotient.out z) (Quotient.out c • Quotient.out z)"
+    },
+    "Langlands.TraceFormula.trace_kerOp_of_free": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/PreTrace.lean",
+      "line": 173,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {Γ : Type u} {X : Type v} [inst : Group Γ] [inst_1 : MulAction Γ X] {k : X → X → ℂ}\n  [Finite (MulAction.orbitRel.Quotient Γ X)] (hk : Langlands.TraceFormula.IsKernel Γ k),\n  (∀ (γ : Γ) (x : X), γ • x = x → γ = 1) →\n    (LinearMap.trace ℂ ↥(Langlands.TraceFormula.invFun Γ X)) (Langlands.TraceFormula.kerOp hk) =\n      ∑ᶠ (q : MulAction.orbitRel.Quotient Γ X) (γ : Γ), k (Quotient.out q) (γ • Quotient.out q)"
+    },
+    "Langlands.TraceFormula.trace_rightConv": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/Finite.lean",
+      "line": 113,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {G : Type u} [inst : Group G] (Γ : Subgroup G) [inst_1 : Finite G] (f : G → ℂ),\n  (LinearMap.trace ℂ ↥(Langlands.TraceFormula.invFun (↥Γ) G)) (Langlands.TraceFormula.rightConv Γ f) =\n    ∑ᶠ (q : MulAction.orbitRel.Quotient (↥Γ) G) (γ : ↥Γ), f ((Quotient.out q)⁻¹ * ↑γ * Quotient.out q)"
+    },
+    "Langlands.TraceFormula.trace_rightConv_eq_sum_conjClasses": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/Finite.lean",
+      "line": 151,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {G : Type u} [inst : Group G] (Γ : Subgroup G) [inst_1 : Finite G] (f : G → ℂ),\n  (LinearMap.trace ℂ ↥(Langlands.TraceFormula.invFun (↥Γ) G)) (Langlands.TraceFormula.rightConv Γ f) =\n    ∑ᶠ (c : MulAction.orbitRel.Quotient (ConjAct ↥Γ) ↥Γ),\n      (↑(Nat.card ↥(MulAction.stabilizer (ConjAct ↥Γ) (Quotient.out c))))⁻¹ *\n        ∑ᶠ (x : G), f (x⁻¹ * ↑(Quotient.out c) * x)"
+    },
+    "Langlands.TraceFormula.transp": {
+      "kind": "def",
+      "file": "Langlands/TraceFormula/Classes.lean",
+      "line": 85,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{Γ : Type u} → {X : Type v} → [inst : Group Γ] → [MulAction Γ X] → X → Γ"
+    },
+    "Langlands.TraceFormula.transp_smul": {
+      "kind": "theorem",
+      "file": "Langlands/TraceFormula/Classes.lean",
+      "line": 88,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {Γ : Type u} {X : Type v} [inst : Group Γ] [inst_1 : MulAction Γ X] (x : X),\n  Langlands.TraceFormula.transp x • x = (Quotient.mk'' x).out"
+    },
     "Langlands.TrivialOnConj": {
       "kind": "def",
       "file": "Langlands/Local/CIndSupercuspidal.lean",
@@ -90303,7 +92933,7 @@
     "Langlands.bigCellChar_self_diagTorus": {
       "kind": "theorem",
       "file": "Langlands/Smooth/Steinberg.lean",
-      "line": 194,
+      "line": 195,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -90721,7 +93351,7 @@
     "Langlands.borelChar_mul_sqrtModulus_eq_self": {
       "kind": "theorem",
       "file": "Langlands/Smooth/Steinberg.lean",
-      "line": 404,
+      "line": 405,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -92047,7 +94677,7 @@
     "Langlands.detChar_torus": {
       "kind": "theorem",
       "file": "Langlands/Smooth/Steinberg.lean",
-      "line": 182,
+      "line": 183,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -92058,7 +94688,7 @@
     "Langlands.detChar_unipotent": {
       "kind": "theorem",
       "file": "Langlands/Smooth/Steinberg.lean",
-      "line": 188,
+      "line": 189,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -92156,7 +94786,7 @@
     "Langlands.detQuotient_isIrreducible_of_eq": {
       "kind": "theorem",
       "file": "Langlands/Smooth/Steinberg.lean",
-      "line": 384,
+      "line": 385,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -92295,6 +94925,17 @@
         "propext"
       ],
       "type": "∀ {G : Type w} [inst : Group G] [inst_1 : TopologicalSpace G] {J : Subgroup G} {Λ : ↥J →* ℂˣ} {f : G → ULift.{w, 0} ℂ},\n  f ∈ Langlands.cIndRepSpace J (Langlands.charLineRep Λ) → (fun x =\u003e (f x).down) ∈ Langlands.cIndSpace J Λ"
+    },
+    "Langlands.ellipticHasQuaternionMatch_of_localQuaternionSplitting": {
+      "kind": "theorem",
+      "file": "Langlands/Local/JacquetLanglandsReduction.lean",
+      "line": 238,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "Langlands.LocalQuaternionSplitting → Langlands.EllipticHasQuaternionMatch"
     },
     "Langlands.embedMat": {
       "kind": "def",
@@ -92441,7 +95082,7 @@
     "Langlands.eq_top_of_selfDetLine_le": {
       "kind": "theorem",
       "file": "Langlands/Smooth/Steinberg.lean",
-      "line": 200,
+      "line": 201,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -92496,7 +95137,7 @@
     "Langlands.exists_absChar_sq_ne_one": {
       "kind": "theorem",
       "file": "Langlands/Smooth/Steinberg.lean",
-      "line": 50,
+      "line": 51,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -92514,6 +95155,17 @@
         "propext"
       ],
       "type": "∀ {K : Type u} [inst : Field K] [inst_1 : NumberField K]\n  (v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K)),\n  ∃ t,\n    ∀ (φ : Langlands.AdelicGL K 1 → ℂ) (g : Langlands.AdelicGL K 1), Langlands.adelicHeckeOperator v 1 φ g = φ (g * t)"
+    },
+    "Langlands.exists_algHom_of_localQuaternionSplitting": {
+      "kind": "theorem",
+      "file": "Langlands/Local/QuaternionEmbedding.lean",
+      "line": 215,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "Langlands.LocalQuaternionSplitting →\n  ∀ (K : Type u) [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K] [IsNonarchimedeanLocalField K]\n    (D : Type u) [inst_4 : DivisionRing D] [inst_5 : Algebra K D] [Algebra.IsCentral K D] [FiniteDimensional K D],\n    Module.finrank K D = 4 →\n      ∀ (L : Type u) [inst_8 : Field L] [inst_9 : Algebra K L] [Algebra.IsSeparable K L],\n        Module.finrank K L = 2 → Nonempty (L →ₐ[K] D)"
     },
     "Langlands.exists_bigCellChar_ne_one": {
       "kind": "theorem",
@@ -92745,6 +95397,61 @@
         "propext"
       ],
       "type": "∀ (K : Type u) [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K]\n  [inst_3 : IsNonarchimedeanLocalField K], ∃ rec, Langlands.IsLocalArtinMap K rec"
+    },
+    "Langlands.exists_isMatching": {
+      "kind": "theorem",
+      "file": "Langlands/Local/QuaternionMatching.lean",
+      "line": 324,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ (K : Type u) [inst : Field K] {D : Type u} [inst_1 : DivisionRing D] [inst_2 : Algebra K D]\n  [inst_3 : FiniteDimensional K D],\n  Module.finrank K D = 4 →\n    ∀ (d : Dˣ),\n      (minpoly K ↑d).natDegree = 2 →\n        ∃ g,\n          Langlands.IsMatching K g d ∧\n            (↑g).charpoly = minpoly K ↑d ∧ ((minpoly K ↑d).Separable → Langlands.IsRegularElliptic K g)"
+    },
+    "Langlands.exists_isMatching_iff_nonempty_algHom": {
+      "kind": "theorem",
+      "file": "Langlands/Local/QuaternionEmbedding.lean",
+      "line": 155,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u} [inst : Field K] {D : Type u} [inst_1 : DivisionRing D] [inst_2 : Algebra K D]\n  [inst_3 : FiniteDimensional K D],\n  Module.finrank K D = 4 →\n    ∀ {g : GL (Fin 2) K},\n      Irreducible (↑g).charpoly → ((∃ d, Langlands.IsMatching K g d) ↔ Nonempty (AdjoinRoot (↑g).charpoly →ₐ[K] D))"
+    },
+    "Langlands.exists_isMatching_of_isCentral": {
+      "kind": "theorem",
+      "file": "Langlands/Local/QuaternionMatching.lean",
+      "line": 348,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ (K : Type u) [inst : Field K] {D : Type u} [inst_1 : DivisionRing D] [inst_2 : Algebra K D] [Algebra.IsCentral K D]\n  [inst_4 : FiniteDimensional K D],\n  Module.finrank K D = 4 →\n    ∀ (d : Dˣ),\n      ↑d ∉ Set.range ⇑(algebraMap K D) →\n        ∃ g,\n          Langlands.IsMatching K g d ∧\n            (↑g).charpoly = minpoly K ↑d ∧ ((minpoly K ↑d).Separable → Langlands.IsRegularElliptic K g)"
+    },
+    "Langlands.exists_isMatching_of_isRegularElliptic": {
+      "kind": "theorem",
+      "file": "Langlands/Local/QuaternionEmbedding.lean",
+      "line": 224,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "Langlands.LocalQuaternionSplitting →\n  ∀ (K : Type u) [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K] [IsNonarchimedeanLocalField K]\n    (D : Type u) [inst_4 : DivisionRing D] [inst_5 : Algebra K D] [Algebra.IsCentral K D]\n    [inst_7 : FiniteDimensional K D],\n    Module.finrank K D = 4 → ∀ {g : GL (Fin 2) K}, Langlands.IsRegularElliptic K g → ∃ d, Langlands.IsMatching K g d"
+    },
+    "Langlands.exists_isMatching_of_splits": {
+      "kind": "theorem",
+      "file": "Langlands/Local/QuaternionEmbedding.lean",
+      "line": 191,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u} [inst : Field K] {D : Type u} [inst_1 : DivisionRing D] [inst_2 : Algebra K D]\n  [inst_3 : FiniteDimensional K D],\n  Module.finrank K D = 4 →\n    (∀ (L : Type u) [inst_4 : Field L] [inst_5 : Algebra K L] [Algebra.IsSeparable K L],\n        Module.finrank K L = 2 → Nonempty (TensorProduct K L D ≃ₐ[L] Matrix (Fin 2) (Fin 2) L)) →\n      ∀ {g : GL (Fin 2) K}, Langlands.IsRegularElliptic K g → ∃ d, Langlands.IsMatching K g d"
     },
     "Langlands.exists_isotypic_mem": {
       "kind": "theorem",
@@ -93642,6 +96349,17 @@
       ],
       "type": "∀ {R : Type u_1} [inst : CommRing R] [IsNoetherianRing R] [inst_2 : IsLocalRing R] {P : Polynomial ℝ},\n  (∀ᶠ (n : ℕ) in Filter.atTop, ↑(Module.length R (R ⧸ IsLocalRing.maximalIdeal R ^ n)).toNat = Polynomial.eval (↑n) P) →\n    (IsLocalRing.maximalIdeal R).height.toNat ≤ P.natDegree"
     },
+    "Langlands.heisenbergWeilFinite": {
+      "kind": "theorem",
+      "file": "Langlands/Local/Weil.lean",
+      "line": 382,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "Langlands.HeisenbergWeilFinite"
+    },
     "Langlands.hilbertSamuelFunction": {
       "kind": "def",
       "file": "Langlands/Ring/HilbertSamuel.lean",
@@ -94486,6 +97204,17 @@
       ],
       "type": "∀ {Λ : Type u} [inst : CommRing Λ] {k : Type u} [inst_1 : Field k] [inst_2 : Algebra Λ k] {G : Type u}\n  [inst_3 : Group G] {n : Type u} [inst_4 : Fintype n] [inst_5 : DecidableEq n] {R : Langlands.CoeffAlg Λ k}\n  {ρu : G →* GL n R.carrier} {P : (E : Type u) → [inst_6 : Field E] → [Algebra Λ E] → (G →* GL n E) → Prop},\n  Langlands.HasPoint R ρu P → ∀ {ϖ : Λ}, (algebraMap Λ k) ϖ = 0 → IsLocalRing (Langlands.SpecialFiber R ρu P ϖ)"
     },
+    "Langlands.isMatching_iff_minpoly_eq": {
+      "kind": "theorem",
+      "file": "Langlands/Local/QuaternionEmbedding.lean",
+      "line": 141,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u} [inst : Field K] {D : Type u} [inst_1 : DivisionRing D] [inst_2 : Algebra K D]\n  [inst_3 : FiniteDimensional K D],\n  Module.finrank K D = 4 →\n    ∀ {g : GL (Fin 2) K},\n      Irreducible (↑g).charpoly → ∀ (d : Dˣ), Langlands.IsMatching K g d ↔ minpoly K ↑d = (↑g).charpoly"
+    },
     "Langlands.isOpen_comap_conj": {
       "kind": "theorem",
       "file": "Langlands/Smooth/Induction.lean",
@@ -94705,6 +97434,17 @@
         "propext"
       ],
       "type": "∀ {k l : ℕ} (φ : Matrix (Fin k) (Fin k) ℂ →ₐ[ℂ] Matrix (Fin l) (Fin l) ℂ) {A : Matrix (Fin k) (Fin k) ℂ},\n  Module.End.IsSemisimple (Matrix.toLin' A) → Module.End.IsSemisimple (Matrix.toLin' (φ A))"
+    },
+    "Langlands.isSeparable_adjoinRoot": {
+      "kind": "theorem",
+      "file": "Langlands/Local/QuaternionEmbedding.lean",
+      "line": 179,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u} [inst : Field K] {f : Polynomial K} [inst_1 : Fact (Irreducible f)],\n  f.Monic → f.Separable → Algebra.IsSeparable K (AdjoinRoot f)"
     },
     "Langlands.isSerreWeight_serreWeightOfRep": {
       "kind": "theorem",
@@ -94984,7 +97724,7 @@
     "Langlands.jacquetKer_le_of_detLine_le": {
       "kind": "theorem",
       "file": "Langlands/Smooth/Steinberg.lean",
-      "line": 165,
+      "line": 166,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -95013,6 +97753,28 @@
         "propext"
       ],
       "type": "∀ {K : Type u} [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K]\n  [inst_3 : IsNonarchimedeanLocalField K] {α₁ α₂ : Kˣ →* ℂˣ} {hα₁ : Langlands.IsSmoothChar K α₁}\n  {hα₂ : Langlands.IsSmoothChar K α₂},\n  α₁ = α₂ * Langlands.absChar K ^ 2 →\n    ∀ {W : Submodule ℂ (Langlands.principalSeriesInd α₁ α₂ hα₁ hα₂).V},\n      Langlands.IsStableSubspace (Langlands.principalSeriesInd α₁ α₂ hα₁ hα₂).ρ W →\n        W ≠ ⊥ → (Langlands.principalSeriesInd α₁ α₂ hα₁ hα₂).jacquetKer (Langlands.GL2.unipotent K) ≤ W"
+    },
+    "Langlands.jacquetLanglandsGL2_of_hypotheses": {
+      "kind": "theorem",
+      "file": "Langlands/Local/JacquetLanglandsReduction.lean",
+      "line": 191,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "Langlands.JLCharacterIdentityExists →\n  Langlands.DiscreteSeriesHasEllipticCharacter →\n    Langlands.DiscreteSeriesEllipticDetermined →\n      Langlands.QuaternionCharacterTheory → Langlands.EllipticHasQuaternionMatch → Langlands.JacquetLanglandsGL2"
+    },
+    "Langlands.jacquetLanglandsGL2_of_splitting": {
+      "kind": "theorem",
+      "file": "Langlands/Local/JacquetLanglandsReduction.lean",
+      "line": 243,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "Langlands.JLCharacterIdentityExists →\n  Langlands.DiscreteSeriesHasEllipticCharacter →\n    Langlands.DiscreteSeriesEllipticDetermined →\n      Langlands.QuaternionCharacterTheory → Langlands.LocalQuaternionSplitting → Langlands.JacquetLanglandsGL2"
     },
     "Langlands.jhMultiplicity": {
       "kind": "def",
@@ -95692,6 +98454,39 @@
       ],
       "type": "∀ (R : Type u_1) [inst : CommRing R] [inst_1 : IsLocalRing R] [IsArtinianRing R], Langlands.localKrullDim R = 0"
     },
+    "Langlands.localLanglandsGL2DyadicSupercuspidal_of_positiveLevel": {
+      "kind": "theorem",
+      "file": "Langlands/Local/LocalLanglandsGL2Dyadic.lean",
+      "line": 690,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "Langlands.LocalLanglandsGL2DyadicPositiveLevel → Langlands.LocalLanglandsGL2DyadicSupercuspidal"
+    },
+    "Langlands.localLanglandsGL2Dyadic_of_positiveLevel": {
+      "kind": "theorem",
+      "file": "Langlands/Local/LocalLanglandsGL2Dyadic.lean",
+      "line": 711,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "Langlands.LocalLanglandsGL2DyadicPositiveLevel → Langlands.LocalLanglandsGL2Dyadic"
+    },
+    "Langlands.localLanglandsGL2_iff_dyadic": {
+      "kind": "theorem",
+      "file": "Langlands/Local/LocalLanglandsGL2Explicit.lean",
+      "line": 305,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "Langlands.LocalLanglandsGL2 ↔ Langlands.LocalLanglandsGL2Dyadic"
+    },
     "Langlands.localLanglandsGL2_odd": {
       "kind": "theorem",
       "file": "Langlands/Local/LocalLanglandsOdd.lean",
@@ -95746,6 +98541,61 @@
         "propext"
       ],
       "type": "(∀ (K : Type u) [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K]\n    [inst_3 : IsNonarchimedeanLocalField K], Langlands.LocalGL2.UncoveredParametrization K) →\n  Langlands.LocalLanglandsGL2Odd"
+    },
+    "Langlands.localLanglandsGL2_of_dyadic": {
+      "kind": "theorem",
+      "file": "Langlands/Local/LocalLanglandsGL2Explicit.lean",
+      "line": 297,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "Langlands.LocalLanglandsGL2Dyadic → Langlands.LocalLanglandsGL2"
+    },
+    "Langlands.localLanglandsGL2_of_dyadicPositiveLevel": {
+      "kind": "theorem",
+      "file": "Langlands/Local/LocalLanglandsGL2Dyadic.lean",
+      "line": 706,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "Langlands.LocalLanglandsGL2DyadicPositiveLevel → Langlands.LocalLanglandsGL2"
+    },
+    "Langlands.localLanglandsGL2_of_dyadicSupercuspidal": {
+      "kind": "theorem",
+      "file": "Langlands/Local/LocalLanglandsGL2Dyadic.lean",
+      "line": 697,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "Langlands.LocalLanglandsGL2DyadicSupercuspidal → Langlands.LocalLanglandsGL2"
+    },
+    "Langlands.localLanglandsGL2_of_isSupercuspidalEquiv": {
+      "kind": "theorem",
+      "file": "Langlands/Local/LocalLanglandsGL2Dyadic.lean",
+      "line": 633,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ (K : Type u) [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K]\n  [inst_3 : IsNonarchimedeanLocalField K] (art : Kˣ ≃ₜ* Langlands.WeilGroup.Ab K),\n  Langlands.IsLocalArtinMap K art →\n    ∀ (es : { x // x ∈ Langlands.LocalGL2.scClasses K } ≃ { y // y ∈ Langlands.LocalGL2.irrClasses K }),\n      Langlands.LocalGL2.IsSupercuspidalEquiv K art es →\n        ∃ rec,\n          Langlands.IsLanglandsMap K art 2 rec ∧\n            (∀ (π : Langlands.IrrRep (GL (Fin 2) K)) (χ₁ χ₂ : Kˣ →* ℂˣ),\n                Langlands.IsSmoothChar K χ₁ →\n                  Langlands.IsSmoothChar K χ₂ →\n                    (↑π).HasHom (Langlands.principalSeries K χ₁ χ₂) →\n                      ∀ (φ₁ φ₂ : Langlands.WeilGroup K →* ℂˣ),\n                        Langlands.CharCorrespond K art χ₁ φ₁ →\n                          Langlands.CharCorrespond K art χ₂ φ₂ →\n                            ∃ ρ,\n                              Langlands.WDIso.mk ρ = rec (Langlands.IrrSmooth.mk π) ∧\n                                (∀ (w : Langlands.WeilGroup K), ↑(ρ.r w) = Matrix.diagonal ![↑(φ₁ w), ↑(φ₂ w)]) ∧\n                                  ρ.N =\n                                    if ∀ (x : Kˣ), ↑(χ₁ x) = ↑(χ₂ x) * ↑(Langlands.normAbs K ↑x) then\n                                      Matrix.single 0 1 1\n                                    else 0) ∧\n              ∀ (π : Langlands.IrrRep (GL (Fin 2) K)),\n                (↑π).IsSupercuspidal (Langlands.scalarGL K 2) ↔\n                  ∀ (ρ : Langlands.WeilDeligneRep K 2),\n                    Langlands.WDIso.mk ρ = rec (Langlands.IrrSmooth.mk π) → ρ.IsIrreducible"
+    },
+    "Langlands.localLanglandsGL2_of_two_ne_zero": {
+      "kind": "theorem",
+      "file": "Langlands/Local/LocalLanglandsGL2Explicit.lean",
+      "line": 232,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ (K : Type u) [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K]\n  [inst_3 : IsNonarchimedeanLocalField K],\n  2 ≠ 0 →\n    ∀ (art : Kˣ ≃ₜ* Langlands.WeilGroup.Ab K),\n      Langlands.IsLocalArtinMap K art →\n        ∃ rec,\n          Langlands.IsLanglandsMap K art 2 rec ∧\n            (∀ (π : Langlands.IrrRep (GL (Fin 2) K)) (χ₁ χ₂ : Kˣ →* ℂˣ),\n                Langlands.IsSmoothChar K χ₁ →\n                  Langlands.IsSmoothChar K χ₂ →\n                    (↑π).HasHom (Langlands.principalSeries K χ₁ χ₂) →\n                      ∀ (φ₁ φ₂ : Langlands.WeilGroup K →* ℂˣ),\n                        Langlands.CharCorrespond K art χ₁ φ₁ →\n                          Langlands.CharCorrespond K art χ₂ φ₂ →\n                            ∃ ρ,\n                              Langlands.WDIso.mk ρ = rec (Langlands.IrrSmooth.mk π) ∧\n                                (∀ (w : Langlands.WeilGroup K), ↑(ρ.r w) = Matrix.diagonal ![↑(φ₁ w), ↑(φ₂ w)]) ∧\n                                  ρ.N =\n                                    if ∀ (x : Kˣ), ↑(χ₁ x) = ↑(χ₂ x) * ↑(Langlands.normAbs K ↑x) then\n                                      Matrix.single 0 1 1\n                                    else 0) ∧\n              ∀ (π : Langlands.IrrRep (GL (Fin 2) K)),\n                (↑π).IsSupercuspidal (Langlands.scalarGL K 2) ↔\n                  ∀ (ρ : Langlands.WeilDeligneRep K 2),\n                    Langlands.WDIso.mk ρ = rec (Langlands.IrrSmooth.mk π) → ρ.IsIrreducible"
     },
     "Langlands.localLanglandsTorusInduced": {
       "kind": "theorem",
@@ -96139,6 +98989,17 @@
         "propext"
       ],
       "type": "∀ {K : Type u} [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K]\n  [inst_3 : IsNonarchimedeanLocalField K] {χ₁ χ₂ : Kˣ →* ℂˣ} {hχ₁ : Langlands.IsSmoothChar K χ₁}\n  {hχ₂ : Langlands.IsSmoothChar K χ₂} (f : (Langlands.principalSeriesInd χ₁ χ₂ hχ₁ hχ₂).V),\n  f ∈ Langlands.principalSeriesBigCell χ₁ χ₂ hχ₁ hχ₂ ↔\n    ∀ g ∉ Langlands.GL2.bigCell K, Langlands.SmoothRep.ind.toFun f g = 0"
+    },
+    "Langlands.mem_range_algebraMap_of_pow_card": {
+      "kind": "theorem",
+      "file": "Langlands/Local/QuadraticCharNorm.lean",
+      "line": 42,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u_1} {L : Type u_2} [inst : Field F] [inst_1 : Fintype F] [inst_2 : Field L] [inst_3 : Algebra F L] (c : L),\n  c ^ Fintype.card F = c → c ∈ Set.range ⇑(algebraMap F L)"
     },
     "Langlands.mem_range_reduceHom_iff": {
       "kind": "theorem",
@@ -96681,7 +99542,7 @@
     "Langlands.normPrincipalSeries_existsUnique_stable": {
       "kind": "theorem",
       "file": "Langlands/Smooth/Steinberg.lean",
-      "line": 447,
+      "line": 448,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -96813,7 +99674,7 @@
     "Langlands.normPrincipalSeries_isStableSubspace_iff": {
       "kind": "theorem",
       "file": "Langlands/Smooth/Steinberg.lean",
-      "line": 427,
+      "line": 428,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -96901,7 +99762,7 @@
     "Langlands.normPrincipalSeries_stable_eq_detLine": {
       "kind": "theorem",
       "file": "Langlands/Smooth/Steinberg.lean",
-      "line": 419,
+      "line": 420,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -97526,7 +100387,7 @@
     "Langlands.principalSeriesInd_self_exists_decomp": {
       "kind": "theorem",
       "file": "Langlands/Smooth/Steinberg.lean",
-      "line": 140,
+      "line": 141,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -97798,6 +100659,28 @@
       ],
       "type": "∀ {N : ℕ} {k : ℤ} (f : CuspForm (Subgroup.map (Matrix.SpecialLinearGroup.mapGL ℝ) (CongruenceSubgroup.Gamma1 N)) k)\n  (χ : DirichletCharacter ℂ N) (n : ℕ), Langlands.qCoeffGamma1 f n ∈ Langlands.coeffRing f χ"
     },
+    "Langlands.quadraticCharC": {
+      "kind": "def",
+      "file": "Langlands/Local/QuadraticGaussSum.lean",
+      "line": 45,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(F : Type u_2) → [inst : Field F] → [Fintype F] → [DecidableEq F] → MulChar F ℂ"
+    },
+    "Langlands.quadraticChar_neg_sq_eq": {
+      "kind": "theorem",
+      "file": "Langlands/Local/QuadraticCharNorm.lean",
+      "line": 66,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u_1} {L : Type u_2} [inst : Field F] [inst_1 : Fintype F] [inst_2 : Field L] [inst_3 : Fintype L]\n  [inst_4 : Algebra F L] [inst_5 : DecidableEq F] [inst_6 : DecidableEq L],\n  Module.finrank F L = 2 →\n    ringChar F ≠ 2 →\n      ∀ {a : L},\n        a ≠ 0 →\n          a ^ Fintype.card F = -a →\n            ∃ b,\n              (algebraMap F L) b = -a ^ 2 ∧\n                (quadraticChar F) b = (quadraticChar L) a ∧ (quadraticChar L) a = -(quadraticChar F) (-1)"
+    },
     "Langlands.quotIntegral": {
       "kind": "def",
       "file": "Langlands/Local/LanglandsFamilyPairs.lean",
@@ -97812,7 +100695,7 @@
     "Langlands.quotient_mk_ρ_eq": {
       "kind": "theorem",
       "file": "Langlands/Smooth/Steinberg.lean",
-      "line": 87,
+      "line": 88,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -97823,7 +100706,7 @@
     "Langlands.quotient_selfDetLine_isIrreducible": {
       "kind": "theorem",
       "file": "Langlands/Smooth/Steinberg.lean",
-      "line": 351,
+      "line": 352,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -98424,7 +101307,7 @@
     "Langlands.selfDetLine": {
       "kind": "def",
       "file": "Langlands/Smooth/Steinberg.lean",
-      "line": 123,
+      "line": 124,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -98435,7 +101318,7 @@
     "Langlands.selfDetLine_stable": {
       "kind": "theorem",
       "file": "Langlands/Smooth/Steinberg.lean",
-      "line": 325,
+      "line": 326,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -98446,7 +101329,7 @@
     "Langlands.selfDetVec": {
       "kind": "def",
       "file": "Langlands/Smooth/Steinberg.lean",
-      "line": 118,
+      "line": 119,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -98457,7 +101340,7 @@
     "Langlands.selfDetVec_apply": {
       "kind": "theorem",
       "file": "Langlands/Smooth/Steinberg.lean",
-      "line": 131,
+      "line": 132,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -98468,7 +101351,7 @@
     "Langlands.selfDetVec_apply_one": {
       "kind": "theorem",
       "file": "Langlands/Smooth/Steinberg.lean",
-      "line": 136,
+      "line": 137,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -98479,7 +101362,7 @@
     "Langlands.selfDetVec_mem_of_sup_eq_top": {
       "kind": "theorem",
       "file": "Langlands/Smooth/Steinberg.lean",
-      "line": 256,
+      "line": 257,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -98873,7 +101756,7 @@
     "Langlands.stable_eq_detLine_of_eq": {
       "kind": "theorem",
       "file": "Langlands/Smooth/Steinberg.lean",
-      "line": 391,
+      "line": 392,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -98895,7 +101778,7 @@
     "Langlands.stable_eq_selfDetLine": {
       "kind": "theorem",
       "file": "Langlands/Smooth/Steinberg.lean",
-      "line": 329,
+      "line": 330,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -98917,7 +101800,7 @@
     "Langlands.steinbergQuotient_isIrreducible": {
       "kind": "theorem",
       "file": "Langlands/Smooth/Steinberg.lean",
-      "line": 414,
+      "line": 415,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -99001,6 +101884,39 @@
         "propext"
       ],
       "type": "∀ {K : Type u} [inst : Field K] [inst_1 : ValuativeRel K] [inst_2 : TopologicalSpace K]\n  [inst_3 : IsNonarchimedeanLocalField K] {χ : Kˣ →* ℂˣ} (hχ : Langlands.IsSmoothChar K χ),\n  ((Langlands.principalSeriesInd χ χ hχ hχ).sub (Langlands.selfDetLine hχ) ⋯).Iso\n    (Langlands.SmoothRep.charRep (Langlands.detChar K 2 χ) ⋯)"
+    },
+    "Langlands.sum_addChar_mul_sq": {
+      "kind": "theorem",
+      "file": "Langlands/Local/QuadraticGaussSum.lean",
+      "line": 50,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F],\n  ringChar F ≠ 2 →\n    ∀ {ψ : AddChar F ℂ},\n      ψ ≠ 1 → ∀ {a : F}, a ≠ 0 → ∑ x, ψ (a * x ^ 2) = ↑((quadraticChar F) a) * gaussSum (Langlands.quadraticCharC F) ψ"
+    },
+    "Langlands.sum_addChar_mul_sq_eq": {
+      "kind": "theorem",
+      "file": "Langlands/Local/QuadraticGaussSum.lean",
+      "line": 80,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F],\n  ringChar F ≠ 2 →\n    ∀ {ψ : AddChar F ℂ}, ψ ≠ 1 → ∀ {a : F}, a ≠ 0 → ∑ x, ψ (a * x ^ 2) = ↑((quadraticChar F) a) * ∑ x, ψ (x ^ 2)"
+    },
+    "Langlands.sum_addChar_sq_sq": {
+      "kind": "theorem",
+      "file": "Langlands/Local/QuadraticGaussSum.lean",
+      "line": 88,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F],\n  ringChar F ≠ 2 → ∀ {ψ : AddChar F ℂ}, ψ ≠ 1 → (∑ x, ψ (x ^ 2)) ^ 2 = ↑((quadraticChar F) (-1)) * ↑(Fintype.card F)"
     },
     "Langlands.sum_ballInd": {
       "kind": "theorem",

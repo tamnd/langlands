@@ -12,6 +12,9 @@ Each release has a section. The newest release is first.
 
 ### Changed
 
+- records/lean.json is the record of the Lean build at commit e98a846 (9414 declarations, 0 with sorry), and records/trust.json its trust report. The commit has tamnd/langlands-lean#311 and #312. Row Q4 of the trust report is no: six statement files of langlands-lean are not in its manifests/statements.sha256.
+- The parts P1 and P2 of the Fintzen-Kaletha claim record are done, and the R1 report answers Q0, Q1 and Q2 with yes.
+- The notes of the nodes LG7NVV7NSF and LG453577KN say which named hypotheses the Lean proofs of the local Jacquet-Langlands and the local Langlands correspondences for GL(2) still use. Both nodes stay stated.
 - records/lean.json is the record of the Lean build at commit 0e44cd4 (9143 declarations, 0 with sorry). It has the Lean proofs behind the fidelity checks of LocalLanglandsGL2Odd.
 
 ### Fixed
