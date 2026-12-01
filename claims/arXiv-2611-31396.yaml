@@ -1,0 +1,36 @@
+key: arXiv-2611-31396
+title: Supercuspidal representations and types via double covers and the Fourier-Weil representation
+authors: [Jessica Fintzen, Tasho Kaletha]
+source: {arxiv: "2611.31396", url: null, version: v1}
+date: "2026-12-01"
+posted: "2026-11-23"
+status: reading
+route: R1
+claims: The preprint constructs supercuspidal representations and types of a tame p-adic group from a generic, essentially depth-zero representation of a double cover of a twisted Levi subgroup. Its main new tool is a Fourier model of the Weil representation on an extension of the symplectic group by the Witt group.
+node: null
+parts:
+  - id: P1
+    title: The theorem of Stone and von Neumann over a finite field
+    where: Section 1.4 and Section 1.6, the finite Heisenberg representation after Gérardin
+    statement: Let F be a finite field of odd characteristic, B a nondegenerate alternating form on a finite dimensional F-space W, and psi a nontrivial character of F. The Heisenberg group of B has an irreducible representation with central character psi, of dimension q^n where dim W = 2n, and any two such representations are isomorphic.
+    lean: Langlands.HeisenbergWeilFinite
+    cost: 2
+    status: stated
+  - id: P2
+    title: The Weil representation of the finite symplectic group
+    where: Section 1.3 and Section 1.6, the linearization of the projective Weil representation over Sp of the finite symplectic space
+    statement: In the setting of P1, there is a representation omega of Sp(W) on the space of the Heisenberg representation rho with omega(g) rho(h) omega(g)^{-1} = rho(g h) for each g in Sp(W) and each h in the Heisenberg group.
+    lean: Langlands.HeisenbergWeilFinite
+    uses: [P1]
+    cost: 3
+    status: stated
+  - id: P3
+    title: The comparison of the Fourier-Weil and the lattice Weil representations
+    where: Section 2.5, Lemma 2.5.1 and Theorem 2.5.3
+    statement: The pullbacks of the Fourier-Weil representation and of the lattice model of the Weil representation to the group of Section 2.5 agree. Lemma 2.5.1 is the key computation of Weil indices over the residue field.
+    uses: [P2]
+    hypotheses: [the Witt group of a field, the Maslov index, the Weil index of a quadratic form]
+    cost: 4
+    status: proposed
+letters: []
+notes: P1 and P2 are classical results that the preprint uses (Gérardin 1977). They are step 2 of Target T (spec 04.12), and their check does not test a new claim of the preprint. P3 is the first part that tests a new claim. The record follows v1 of the preprint. No letter is sent; a letter is for a person to send (spec 14.4).
