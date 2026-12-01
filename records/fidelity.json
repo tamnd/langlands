@@ -55,36 +55,42 @@
     "pass": true
   },
   "Langlands.RamanujanGL": {
-    "class": "conjecture",
+    "class": "open",
     "checks": {
       "F1": true,
       "F2": true,
       "F3": true,
       "F4": true,
-      "F5": true
+      "F5": true,
+      "F6": false,
+      "F7": false
     },
-    "pass": true
+    "pass": false
   },
   "Langlands.FunctorialityGL": {
-    "class": "conjecture",
+    "class": "open",
     "checks": {
       "F1": true,
       "F2": true,
       "F3": true,
       "F4": true,
-      "F5": true
+      "F5": true,
+      "F6": false,
+      "F7": false
     },
-    "pass": true
+    "pass": false
   },
   "Langlands.ReciprocityGL": {
-    "class": "conjecture",
+    "class": "open",
     "checks": {
       "F1": true,
       "F2": true,
       "F3": true,
       "F4": true,
-      "F5": true
+      "F5": true,
+      "F6": false,
+      "F7": false
     },
-    "pass": true
+    "pass": false
   }
 }

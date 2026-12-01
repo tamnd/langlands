@@ -4,6 +4,10 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+### Fixed
+
+- The fidelity records of `Langlands.RamanujanGL`, `Langlands.FunctorialityGL` and `Langlands.ReciprocityGL` had the class conjecture, which is not a class of spec 06. They now have the class open. An open statement needs the checks F6 and F7 too, so they do not pass yet. `lgl check` failed on the old class, and so the site was not deployed.
+
 ## v0.5.0 (2026-11-27)
 
 ### Changed
