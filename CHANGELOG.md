@@ -2,7 +2,7 @@
 
 Each release has a section. The newest release is first.
 
-## Unreleased
+## v0.5.1 (2026-12-02)
 
 ### Added
 
